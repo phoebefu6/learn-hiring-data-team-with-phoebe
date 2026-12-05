@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. The three data team shapes (central, embedded, hub-and-spoke), reporting line versus work line, and the honest disagreement between practitioners. Choose the constructed Fairlight Mutual shape for year one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Team shape: central, embedded or hub-and-spoke - learn hiring data team with phoebe">
+<meta property="og:description" content="Session 2 of 6. Three team shapes, where the reporting lines sit, and a year-one shape you can choose for your own team today.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/courses/02-central-embedded-or-hub-and-spoke.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team shape: central, embedded or hub-and-spoke - learn hiring data team with phoebe">
+<meta name="twitter:description" content="Session 2 of 6. Three shapes, two lines per person, and a revisit trigger.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · Team shape: central, embedded or hub-and-spoke - learn hiring data team with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-hiring-data-team-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Hiring &amp; Building a Data Team with Phoebe · Session 2 of 6</div>
+    <h1>Team shape: <span class="accent">central, embedded or hub-and-spoke</span></h1>
+    <p class="sub">Claims, underwriting and marketing each want "their own analyst". Say yes to all three and you have three analysts drifting apart; say no to all three and you have one queue everybody resents. Tonight we draw the three shapes a data team can take, separate the line a person reports on from the line their work arrives on, and choose Fairlight's year-one shape, with a written rule for when to change it.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Data and analytics leads, heads of data, business leaders building a team</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Shapes, lines, the disagreement</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Fairlight's shape for year one</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 1 chose Fairlight's first hire: a data engineer who can also build the first modelled tables, because all five open asks wait on data nobody has landed. That answers "who first". It does not answer "who do they work for, and how does a request reach them". With 8 hires coming in 12 months and three business teams asking for their own analyst, Tom, the head of data, needs a shape before the second job ad goes out. Everything about Fairlight is part of the Constructed Fairlight example.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-glance picture of the three shapes and what each one buys, the two lines every data person has (reporting and work), and Fairlight's year-one shape written as section 2 of its hiring plan: the shape, where the reporting lines sit, where people sit, and the trigger that tells Tom to revisit it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the three shapes</span>
+      <h2>Three shapes, drawn as lines and queues</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A team shape is two facts drawn together: who each data person reports to, and how a request from the business reaches them. Centralised: one team, one queue, business teams ask and wait. Embedded: data people sit inside business units and report into them, and requests go straight to the person next to you. Hub-and-spoke: a central hub owns the platform, the standards and the reporting lines, while spokes sit with business teams and take their work locally.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three small org diagrams side by side. Centralised: a head of data with three data people reporting to them; claims, underwriting and marketing all send requests into one shared queue in front of the team. Embedded: claims, underwriting and marketing each have an analyst who reports into that business team and takes requests from it directly; there is no shared hub. Hub-and-spoke: a head of data with a hub that owns platform and standards; two spoke analysts report to the head of data but sit with claims and underwriting and take requests directly; marketing sends requests into the hub queue.">
+        <defs>
+          <filter id="s2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="52" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s2aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#774746" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2aH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2aL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2aS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s2aA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s2aB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s2aN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s2aH" x="30" y="26">WHO REPORTS TO WHOM, AND WHERE A REQUEST GOES</text>
+
+        <g filter="url(#s2aSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="40" width="270" height="290" rx="12" transform="rotate(-0.3 155 185)" fill="#FFFFFF"/>
+          <rect x="305" y="40" width="270" height="290" rx="12" transform="rotate(0.3 440 185)" fill="#FFFFFF"/>
+          <rect x="590" y="40" width="270" height="290" rx="12" transform="rotate(-0.3 725 185)" fill="#FFFFFF"/>
+
+          <rect x="95" y="74" width="120" height="30" rx="8" transform="rotate(-1 155 89)" fill="#F8EEED"/>
+          <rect x="47" y="128" width="66" height="26" rx="6" transform="rotate(2 80 141)" fill="#FFFFFF"/>
+          <rect x="122" y="128" width="66" height="26" rx="6" transform="rotate(-1.5 155 141)" fill="#FFFFFF"/>
+          <rect x="197" y="128" width="66" height="26" rx="6" transform="rotate(1.5 230 141)" fill="#FFFFFF"/>
+          <path d="M155 104 L80 126"/>
+          <path d="M155 104 L155 126"/>
+          <path d="M155 104 L230 126"/>
+          <rect x="60" y="188" width="190" height="30" rx="8" transform="rotate(-0.6 155 203)" fill="url(#s2aHc)"/>
+          <path d="M155 186 L155 160" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <rect x="47" y="256" width="66" height="26" rx="6" transform="rotate(-2 80 269)" fill="#FFFFFF"/>
+          <rect x="122" y="256" width="66" height="26" rx="6" transform="rotate(1 155 269)" fill="#FFFFFF"/>
+          <rect x="197" y="256" width="66" height="26" rx="6" transform="rotate(-1.5 230 269)" fill="#FFFFFF"/>
+          <path d="M80 254 L100 224" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M155 254 L155 224" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M230 254 L210 224" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+
+          <rect x="325" y="74" width="70" height="28" rx="6" transform="rotate(-1.5 360 88)" fill="#F8EEED"/>
+          <rect x="405" y="74" width="70" height="28" rx="6" transform="rotate(1 440 88)" fill="#F8EEED"/>
+          <rect x="485" y="74" width="70" height="28" rx="6" transform="rotate(-1 520 88)" fill="#F8EEED"/>
+          <rect x="325" y="150" width="70" height="28" rx="6" transform="rotate(2 360 164)" fill="#FFFFFF"/>
+          <rect x="405" y="150" width="70" height="28" rx="6" transform="rotate(-1.5 440 164)" fill="#FFFFFF"/>
+          <rect x="485" y="150" width="70" height="28" rx="6" transform="rotate(1.5 520 164)" fill="#FFFFFF"/>
+          <path d="M350 104 L350 148"/>
+          <path d="M430 104 L430 148"/>
+          <path d="M510 104 L510 148"/>
+          <path d="M372 104 L372 146" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M452 104 L452 146" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M532 104 L532 146" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <circle cx="440" cy="232" r="14" stroke-dasharray="4 5"/>
+
+          <rect x="680" y="68" width="120" height="28" rx="8" transform="rotate(1 740 82)" fill="#F8EEED"/>
+          <rect x="685" y="126" width="110" height="32" rx="8" transform="rotate(-1 740 142)" fill="url(#s2aHc)"/>
+          <path d="M740 96 L740 124"/>
+          <rect x="605" y="200" width="66" height="26" rx="6" transform="rotate(-2 638 213)" fill="#FFFFFF"/>
+          <rect x="789" y="200" width="66" height="26" rx="6" transform="rotate(2 822 213)" fill="#FFFFFF"/>
+          <path d="M680 82 L638 82 L638 198"/>
+          <path d="M800 82 L822 82 L822 198"/>
+          <rect x="605" y="262" width="66" height="26" rx="6" transform="rotate(1.5 638 275)" fill="#F8EEED"/>
+          <rect x="707" y="262" width="66" height="26" rx="6" transform="rotate(-1 740 275)" fill="#F8EEED"/>
+          <rect x="789" y="262" width="66" height="26" rx="6" transform="rotate(-1.5 822 275)" fill="#F8EEED"/>
+          <path d="M638 260 L638 230" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M822 260 L822 230" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+          <path d="M740 260 L740 162" stroke-dasharray="4 5" marker-end="url(#s2aAr)"/>
+        </g>
+
+        <text class="s2aA" x="36" y="62">CENTRALISED</text>
+        <text class="s2aL" x="155" y="94" text-anchor="middle">Head of data</text>
+        <text class="s2aS" x="80" y="145" text-anchor="middle">data</text>
+        <text class="s2aS" x="155" y="145" text-anchor="middle">data</text>
+        <text class="s2aS" x="230" y="145" text-anchor="middle">data</text>
+        <rect x="112" y="194" width="86" height="18" rx="4" fill="#FFFFFF"/>
+        <text class="s2aB" x="155" y="207" text-anchor="middle">ONE QUEUE</text>
+        <text class="s2aS" x="80" y="273" text-anchor="middle">claims</text>
+        <text class="s2aS" x="155" y="273" text-anchor="middle">UW</text>
+        <text class="s2aS" x="230" y="273" text-anchor="middle">mktg</text>
+        <text class="s2aL" x="36" y="306">optimises: one definition</text>
+        <text class="s2aS" x="36" y="321">pays in: waiting time in the queue</text>
+
+        <text class="s2aA" x="321" y="62">EMBEDDED</text>
+        <text class="s2aL" x="360" y="93" text-anchor="middle">claims</text>
+        <text class="s2aL" x="440" y="93" text-anchor="middle">UW</text>
+        <text class="s2aL" x="520" y="93" text-anchor="middle">mktg</text>
+        <text class="s2aS" x="360" y="169" text-anchor="middle">analyst</text>
+        <text class="s2aS" x="440" y="169" text-anchor="middle">analyst</text>
+        <text class="s2aS" x="520" y="169" text-anchor="middle">analyst</text>
+        <text class="s2aS" x="462" y="236">no shared hub</text>
+        <text class="s2aL" x="321" y="306">optimises: speed and context</text>
+        <text class="s2aS" x="321" y="321">pays in: definitions drift apart</text>
+
+        <text class="s2aA" x="606" y="62">HUB-AND-SPOKE</text>
+        <text class="s2aL" x="740" y="87" text-anchor="middle">Head of data</text>
+        <rect x="705" y="133" width="70" height="18" rx="4" fill="#FFFFFF"/>
+        <text class="s2aB" x="740" y="146" text-anchor="middle">HUB</text>
+        <text class="s2aS" x="638" y="217" text-anchor="middle">spoke</text>
+        <text class="s2aS" x="822" y="217" text-anchor="middle">spoke</text>
+        <text class="s2aS" x="638" y="279" text-anchor="middle">claims</text>
+        <text class="s2aS" x="740" y="279" text-anchor="middle">mktg</text>
+        <text class="s2aS" x="822" y="279" text-anchor="middle">UW</text>
+        <text class="s2aL" x="606" y="306">optimises: tries for both</text>
+        <text class="s2aS" x="606" y="321">pays in: coordination</text>
+
+        <text class="s2aN" x="30" y="356">Solid line = reports to. Dotted arrow = where a request goes. Hatched box = a shared queue or hub.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the shapes differ in two things only: where the solid reporting lines end and where the dotted requests queue</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What each shape optimises<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Shape</th><th>Optimises</th><th>Pays in</th></tr>
+          <tr><td>Centralised</td><td>Consistency: one definition of an active policy, one set of tables, one standard of review</td><td>Speed. Every request joins one queue, and the team furthest from the head of data waits longest</td></tr>
+          <tr><td>Embedded</td><td>Speed and context: the analyst hears the problem in the team's own meeting and answers the same day</td><td>Consistency. Three analysts build three versions of the same number, and nobody reviews anybody</td></tr>
+          <tr><td>Hub-and-spoke</td><td>Tries both: the hub keeps the definitions, the spokes keep the context</td><td>Coordination. Somebody has to keep hub and spokes agreeing, every week</td></tr>
+        </table>
+        <p>None of these is free. The useful question is never "which shape is best" but "which cost can this team afford this year".</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The same words mean different things<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>"Hub-and-spoke", "federated" and "hybrid" are used loosely and often interchangeably. One company's "federated" team is another's "embedded with a dotted line". Before you compare your shape with anyone else's, redraw theirs as the two facts above: where the reporting lines end, and where requests queue. If you cannot draw it, you do not yet know what they mean.</p>
+        <p>Labels also hide how teams actually got there. Vaughan, writing on the dbt Labs blog in 2024, describes SnapTravel trying five structures before settling on a domain-based hybrid. Read that as a practitioner's account, not a study: it shows that shapes are revised, not chosen once.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The cost of one queue, in one line.</strong> Vaughan (2024), "How to structure your data team", dbt Labs: "The biggest issue with a centralized model is speed." That is a practitioner's opinion on a vendor blog, and it names the cost every central team pays: a business team that waits a fortnight for a number starts building its own spreadsheet, and the one definition quietly becomes two.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers where the reporting lines sit</span>
+      <h2>Two lines per person: reporting and work</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Every data person has two lines. The reporting line runs to whoever hires them, reviews them and promotes them. The work line runs to whoever brings them the problem. The shapes in Part 1 are really choices about where each line ends, and the two do not have to end at the same place.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. Left: a data person whose solid reporting line runs to the head of data and whose dotted work line runs to the business lead; career path is a data ladder with a data manager, standards are shared definitions and code review, and work is reviewed by a data lead. Right: the reporting line has moved to the business lead and the dotted line to the head of data is optional; career path becomes a business ladder that is often unclear for data roles, standards drift unless enforced, and work is reviewed by a business manager.">
+        <defs>
+          <filter id="s2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="64" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s2bH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2bL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2bS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s2bA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s2bB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s2bN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s2bH" x="30" y="26">WHAT CHANGES WHEN THE REPORTING LINE MOVES</text>
+
+        <g filter="url(#s2bSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="40" width="410" height="270" rx="12" transform="rotate(-0.3 225 175)" fill="#FFFFFF"/>
+          <rect x="450" y="40" width="410" height="270" rx="12" transform="rotate(0.3 655 175)" fill="#FFFFFF"/>
+
+          <rect x="40" y="62" width="140" height="32" rx="8" transform="rotate(-1.5 110 78)" fill="#F8EEED"/>
+          <rect x="270" y="62" width="140" height="32" rx="8" transform="rotate(1 340 78)" fill="#F8EEED"/>
+          <rect x="150" y="150" width="130" height="32" rx="8" transform="rotate(1.5 215 166)" fill="#E6C36A"/>
+          <path d="M180 148 L112 96"/>
+          <path d="M250 148 L338 96" stroke-dasharray="5 6"/>
+          <path d="M40 222 L410 222" stroke="#D8C5C3"/>
+          <path d="M40 252 L410 252" stroke="#D8C5C3"/>
+
+          <rect x="470" y="62" width="140" height="32" rx="8" transform="rotate(1 540 78)" fill="#F8EEED"/>
+          <rect x="700" y="62" width="140" height="32" rx="8" transform="rotate(-1.5 770 78)" fill="#F8EEED"/>
+          <rect x="580" y="150" width="130" height="32" rx="8" transform="rotate(-1.5 645 166)" fill="#FFFFFF"/>
+          <path d="M610 148 L542 96" stroke-dasharray="5 6"/>
+          <path d="M680 148 L768 96"/>
+          <path d="M470 222 L840 222" stroke="#D8C5C3"/>
+          <path d="M470 252 L840 252" stroke="#D8C5C3"/>
+          <path d="M806 160 L816 150 L826 160 L816 172 Z"/>
+        </g>
+
+        <text class="s2bL" x="110" y="83" text-anchor="middle">Head of data</text>
+        <text class="s2bL" x="340" y="83" text-anchor="middle">Business lead</text>
+        <text class="s2bB" x="215" y="171" text-anchor="middle">data person</text>
+        <text class="s2bA" x="40" y="128">reporting line</text>
+        <text class="s2bA" x="304" y="134">work line</text>
+
+        <text class="s2bL" x="540" y="83" text-anchor="middle">Head of data</text>
+        <text class="s2bL" x="770" y="83" text-anchor="middle">Business lead</text>
+        <text class="s2bL" x="645" y="171" text-anchor="middle">data person</text>
+        <text class="s2bA" x="470" y="134">optional dotted</text>
+        <text class="s2bA" x="738" y="128">reporting line</text>
+
+        <text class="s2bL" x="40" y="212">Career path</text>
+        <text class="s2bS" x="190" y="212">data ladder, a data manager</text>
+        <text class="s2bL" x="40" y="242">Standards</text>
+        <text class="s2bS" x="190" y="242">shared definitions, code review</text>
+        <text class="s2bL" x="40" y="272">Who reviews the work</text>
+        <text class="s2bS" x="190" y="272">a data lead who can read it</text>
+        <text class="s2bS" x="40" y="296">Reporting to the head of data</text>
+
+        <text class="s2bL" x="470" y="212">Career path</text>
+        <text class="s2bS" x="620" y="212">business ladder, often unclear</text>
+        <text class="s2bL" x="470" y="242">Standards</text>
+        <text class="s2bS" x="620" y="242">drift unless someone enforces</text>
+        <text class="s2bL" x="470" y="272">Who reviews the work</text>
+        <text class="s2bS" x="620" y="272">a manager who cannot read SQL</text>
+        <text class="s2bS" x="470" y="296">Reporting moved to the business</text>
+
+        <text class="s2bN" x="30" y="334">Same person, same desk, same work line. Only the solid line moved, and three things moved with it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - moving the solid line changes career path, standards and who reviews the work, even when the person never changes desk</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>One practitioner's position: centralise the reporting, decentralise the work<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Erik Bernhardsson's short story about building a data team at a mid-stage startup (2021) argues for "centralization the reporting structure, but keeping the work management decentralized". In the figure's terms: solid line to the head of data, dotted line to the business. His reason is about people, not process: "Strong data people want to report into a manager who understands data, not into a business person."</p>
+        <p>That is one experienced practitioner's opinion, written as a story, not a study. It is persuasive because it names a cost the org chart hides: a data person reviewed by someone who cannot read their work gets no feedback on the work itself, and the strongest ones notice first. It is still a position, and Part 3 sets it beside two others that disagree.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Spans and layers belong one level up<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>How many people one manager can carry, and how many layers sit between the front line and the executive, is an organisation design question for AI and data at exec level. It is taught in <a href="https://phoebefu6.github.io/learn-leadership-ai-with-phoebe/courses/03-spans-layers-junior-rung.html">Learn Leadership for AI, spans and layers</a>: they own org design at exec level; here we own the data team's first year and its first 8 hires.</p>
+        <p>For a team of 8 the practical version is short. With every reporting line to Tom, he carries 8 direct reports plus the existing analyst by the end of year one. Write that number down; it is the first thing that will push a second layer, a lead, into the plan.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The analyst who asked to move.</strong> In Bernhardsson's story, a data scientist sitting in marketing asks to join the central data team, and the reason given to the head of data is that "she wants to work for you". Read as a hiring signal: where the reporting line sits is part of the offer, and strong candidates ask about it in the interview.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the disagreement: no shape wins in general</span>
+      <h2>Three practitioners, no settled answer</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">You will find confident advice for every shape. What you will not find is a study that settles which shape produces better outcomes for a data team in general. The sources here are three experienced practitioners, and they disagree. The professional move is to teach the trade-off, choose for your own context, and write down when you will look again.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A trade-off sketch. Horizontal axis: consistency of definitions, low to high. Vertical axis: speed to an answer for a business team, low to high. Embedded sits as a region at high speed and low consistency; centralised at high consistency and low speed; hub-and-spoke in the middle, trying for both. An inset labelled Zaiss's argument sketches coordination cost against the number of business teams served, rising roughly in a line up to about four teams and faster than linearly beyond that. Both are sketches of arguments, not measured data.">
+        <defs>
+          <filter id="s2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="77" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2cH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2cL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2cS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s2cA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s2cB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s2cN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s2cH" x="30" y="26">EACH SHAPE BUYS ONE AXIS WITH THE OTHER</text>
+
+        <g filter="url(#s2cSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 320 L80 50" marker-end="url(#s2cAr)"/>
+          <path d="M80 320 L560 320" marker-end="url(#s2cAr)"/>
+          <ellipse cx="190" cy="110" rx="92" ry="42" transform="rotate(-4 190 110)" fill="#F8EEED"/>
+          <ellipse cx="330" cy="190" rx="92" ry="40" transform="rotate(3 330 190)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <ellipse cx="455" cy="268" rx="92" ry="40" transform="rotate(-3 455 268)" fill="#F8EEED"/>
+          <circle cx="530" cy="70" r="14"/>
+          <path d="M530 70 L530 61"/>
+          <path d="M530 70 L537 74"/>
+
+          <rect x="595" y="44" width="265" height="290" rx="12" transform="rotate(0.4 727 189)" fill="#FFFFFF"/>
+          <rect x="737" y="104" width="103" height="176" rx="4" fill="#E6C36A" stroke="none"/>
+          <path d="M630 280 L630 100"/>
+          <path d="M630 280 L845 280"/>
+          <path d="M632 270 L700 252 L735 236 C 770 214, 805 168, 840 108"/>
+        </g>
+
+        <text class="s2cL" x="190" y="106" text-anchor="middle">Embedded</text>
+        <text class="s2cS" x="190" y="122" text-anchor="middle">fast, definitions drift</text>
+        <text class="s2cL" x="330" y="186" text-anchor="middle">Hub-and-spoke</text>
+        <text class="s2cS" x="330" y="202" text-anchor="middle">tries for both</text>
+        <text class="s2cL" x="455" y="264" text-anchor="middle">Centralised</text>
+        <text class="s2cS" x="455" y="280" text-anchor="middle">one definition, a queue</text>
+        <text class="s2cA" x="66" y="300" transform="rotate(-90 66 300)">SPEED TO AN ANSWER</text>
+        <text class="s2cA" x="80" y="342">CONSISTENCY OF DEFINITIONS</text>
+        <text class="s2cS" x="440" y="342">low to high, left to right</text>
+
+        <text class="s2cH" x="612" y="68">Zaiss's argument</text>
+        <text class="s2cS" x="612" y="86">coordination cost, his claim</text>
+        <text class="s2cB" x="747" y="124">beyond 4</text>
+        <text class="s2cS" x="626" y="298">1</text>
+        <text class="s2cS" x="731" y="298">4</text>
+        <text class="s2cS" x="836" y="298">7</text>
+        <text class="s2cS" x="612" y="318">teams served; a sketch, not data</text>
+
+        <text class="s2cN" x="30" y="368">Regions sketch the practitioners' arguments, not measured positions. No study places them.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - no shape sits top-right, and Zaiss argues the middle gets more expensive as the number of teams grows</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three practitioners, three positions<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Who</th><th>Position</th><th>What kind of source</th></tr>
+          <tr><td>Bernhardsson (2021)</td><td>Centralise the reporting structure, keep the work management decentralised</td><td>A practitioner's short story; opinion</td></tr>
+          <tr><td>Vaughan (2024), dbt Labs</td><td>"There is no one-size-fits-all way to structure your analytics function."</td><td>A vendor blog post; opinion</td></tr>
+          <tr><td>Zaiss (2025)</td><td>Hybrid models are not a panacea: they assume one source of truth aligns everyone, and teams end up "talking past each other"; coordination cost rises faster than linearly beyond about four teams</td><td>A Substack essay; opinion</td></tr>
+        </table>
+        <p>None of the three is a study. They are experienced people describing what they have seen. Notice that they do not even disagree on the same axis: Bernhardsson is talking about reporting lines, Vaughan about fit to context, Zaiss about the cost of keeping a hybrid aligned. Teach that disagreement; do not resolve it, because the evidence to resolve it has not been published.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The analytics engineering team, one level down<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>How an analytics engineering function is organised inside the data team, who owns the models and how they work with analysts, is taught in <a href="https://phoebefu6.github.io/learn-analytics-engineering-with-phoebe/courses/a5-team-shape.html">Learn Analytics Engineering, team shape</a>: they own the shape of the AE function; here we own the whole data team's first 8 hires.</p>
+        <p>What carries across: whatever shape you choose for the whole team, the definitions layer from session 1 (modelled, tested tables) is the thing a hub most often keeps. If the spokes build their own definitions, the shape is embedded with a different name.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Five structures before one stuck.</strong> Vaughan's dbt Labs post describes SnapTravel trying five structures before settling on a domain-based hybrid. The lesson is not "hybrid wins". It is that the shape was revised four times as the company changed, which is why a hiring plan should carry a revisit trigger, not a permanent answer.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Fairlight's shape for year one</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You will choose Fairlight's year-one shape from the facts below, then run the same five steps on your own team. The shape Fairlight lands on is a choice for Fairlight's context: 8 hires, no warehouse yet, two teams with steady weekly work. It is not the general winner, and Part 3 is the reason it cannot be. Every Fairlight score is part of the Constructed Fairlight example; your numbers will differ.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fairlight's year-one shape, hub-and-spoke. Tom, the head of data, at the top. Every reporting line runs to Tom. The hub holds the data engineer and the analytics engineer and owns the platform, the definitions and the queue. A claims analyst sits with the claims team and an underwriting analyst sits with the underwriting team, each taking work directly from that team on a dotted work line. Marketing and the CFO and finance send requests into the hub queue in year one.">
+        <defs>
+          <filter id="s2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s2dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2dH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2dL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s2dS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s2dA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s2dB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s2dN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s2dH" x="30" y="26">FAIRLIGHT'S YEAR-ONE SHAPE: HUB-AND-SPOKE</text>
+        <text class="s2dS" x="610" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s2dSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="365" y="50" width="150" height="34" rx="8" transform="rotate(-1 440 67)" fill="#F8EEED"/>
+          <rect x="250" y="120" width="380" height="92" rx="12" transform="rotate(0.5 440 166)" fill="#E6C36A"/>
+          <rect x="270" y="158" width="160" height="34" rx="8" transform="rotate(-1.5 350 175)" fill="#FFFFFF"/>
+          <rect x="450" y="158" width="160" height="34" rx="8" transform="rotate(1.5 530 175)" fill="#FFFFFF"/>
+          <path d="M440 84 L440 118"/>
+          <path d="M365 67 L115 67 L115 248"/>
+          <path d="M515 67 L765 67 L765 248"/>
+          <rect x="40" y="250" width="150" height="34" rx="8" transform="rotate(1.5 115 267)" fill="#FFFFFF"/>
+          <rect x="680" y="250" width="170" height="34" rx="8" transform="rotate(-1.5 765 267)" fill="#FFFFFF"/>
+          <path d="M115 338 L115 288" stroke-dasharray="4 5" marker-end="url(#s2dAr)"/>
+          <path d="M765 338 L765 288" stroke-dasharray="4 5" marker-end="url(#s2dAr)"/>
+          <rect x="40" y="340" width="150" height="34" rx="8" transform="rotate(-1 115 357)" fill="#F8EEED"/>
+          <rect x="265" y="340" width="150" height="34" rx="8" transform="rotate(1 340 357)" fill="#F8EEED"/>
+          <rect x="465" y="340" width="190" height="34" rx="8" transform="rotate(-1 560 357)" fill="#F8EEED"/>
+          <rect x="680" y="340" width="170" height="34" rx="8" transform="rotate(1 765 357)" fill="#F8EEED"/>
+          <path d="M340 338 L340 216" stroke-dasharray="4 5" marker-end="url(#s2dAr)"/>
+          <path d="M560 338 L560 216" stroke-dasharray="4 5" marker-end="url(#s2dAr)"/>
+          <path d="M600 128 L600 110 L616 114 L600 120"/>
+        </g>
+
+        <text class="s2dL" x="440" y="72" text-anchor="middle">Tom, head of data</text>
+        <text class="s2dB" x="270" y="142">THE HUB: platform, definitions, the queue</text>
+        <text class="s2dL" x="350" y="180" text-anchor="middle">data engineer</text>
+        <text class="s2dL" x="530" y="180" text-anchor="middle">analytics engineer</text>
+        <text class="s2dL" x="115" y="272" text-anchor="middle">claims analyst</text>
+        <text class="s2dL" x="765" y="272" text-anchor="middle">underwriting analyst</text>
+        <text class="s2dA" x="125" y="318">sits with claims</text>
+        <text class="s2dA" x="755" y="318" text-anchor="end">sits with underwriting</text>
+        <text class="s2dS" x="352" y="300">via the hub queue</text>
+        <text class="s2dL" x="115" y="362" text-anchor="middle">Claims</text>
+        <text class="s2dL" x="340" y="362" text-anchor="middle">Marketing</text>
+        <text class="s2dL" x="560" y="362" text-anchor="middle">CFO and finance</text>
+        <text class="s2dL" x="765" y="362" text-anchor="middle">Underwriting</text>
+
+        <text class="s2dN" x="30" y="402">Solid = reports to Tom. Dotted = where the work comes from. Every reporting line ends at the same person.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - all reporting lines run to Tom; two analysts sit with the two teams that have weekly work, and everyone else asks the hub</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>List who is asking.</strong> Start from session 1's five open asks and write down the team behind each one. The shape has to serve these teams, not an org chart from a slide deck. For your own team, use the list of who wants "their own analyst" from session 1's homework.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · who is asking (Constructed Fairlight example)</span>Claims          weekly dashboard, every week
+Underwriting    loss ratio by segment, every week
+Marketing       campaign results, a few times a quarter
+CFO             pricing model, one project this year
+Finance         quarterly regulator returns, recurring</div>
+      </div>
+      <div class="step">
+        <p><strong>Score the three shapes on four criteria.</strong> Use a 0 to 2 scale per criterion for Fairlight with 8 hires. These are judgments, not measurements: write a one-line reason next to each score so the next person can disagree with it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · shapes scored 0-2 for Fairlight (Constructed Fairlight example, your numbers will differ)</span>Criterion                          Central  Embedded  Hub-and-spoke
+One definition of an active policy    2        0          2
+Speed for claims                      0        2          2
+Career path for the hires             2        0          2
+Coordination cost (2 = low)           2        1          1
+Total                                 6        3          7
+
+Reasons: the hub keeps definitions; the claims analyst sits with claims;
+every hire reports to Tom; hub and spokes need a weekly sync.</div>
+      </div>
+      <div class="step">
+        <p><strong>Decide where the reporting lines sit, then where people sit.</strong> Two separate decisions. At Fairlight every reporting line runs to Tom, so career path and review stay with someone who can read the work. Seating follows the work line: an analyst with claims and one with underwriting, because both teams have work every week. Marketing and the CFO are served from the hub queue in year one.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write the rule for when to revisit.</strong> A shape without a revisit trigger becomes permanent by default. Pick an observable event, not a date. Fairlight's: when a fourth business team gets an embedded analyst, revisit the shape. The reason borrows Zaiss's argument that coordination cost rises faster than linearly beyond about four teams; that is his opinion, so Fairlight treats it as a prompt to look again, not as a law.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write section 2 of the hiring plan.</strong> Four lines that anyone at Fairlight can read: the shape, the reporting lines, the seating, and the revisit trigger. Session 3 writes the first job description from it, and the reporting line goes into that job description, because candidates ask.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · Fairlight's hiring plan, section 2 (Constructed Fairlight example)</span>Fairlight hiring plan, section 2: team shape for year one    (session 2)
+Shape:     hub-and-spoke, chosen for Fairlight's context, not as a general winner
+Reporting: every hire reports to Tom, the head of data
+Seating:   data engineer + analytics engineer in the hub;
+           one analyst sits with claims, one with underwriting;
+           marketing, CFO and finance requests go to the hub queue
+Revisit:   when a fourth business team gets an embedded analyst
+           (Zaiss's coordination argument, an opinion, not a study)</div>
+      </div>
+    </div>
+
+    <div class="scorecard" data-title="Your team-shape check: five rows" data-foot="Score your own team. A row at 0 is a shape you will inherit rather than choose.">
+      <div class="sc-row"><div class="sc-q">The asking teams are listed with how often they ask
+        <em>Weekly work justifies a seat; occasional work can queue.</em></div></div>
+      <div class="sc-row"><div class="sc-q">The shapes are scored on written criteria
+        <em>With a one-line reason per score, so someone can disagree.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Reporting lines and seating are decided separately
+        <em>Who reviews the work is not the same question as where the desk is.</em></div></div>
+      <div class="sc-row"><div class="sc-q">A revisit trigger is written down
+        <em>An observable event, not "next year".</em></div></div>
+      <div class="sc-row"><div class="sc-q">The choice is stated as yours, for your context
+        <em>Not presented as the shape every team should have.</em></div></div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Put the reporting line in the job ad.</strong> "Reports to the head of data, sits with the claims team" answers the question strong candidates ask first, and it filters out people who want something else. Session 3 builds that sentence into a job description.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Draw your current shape as two facts.</strong> For every data person, draw the solid reporting line and the dotted work line. Note where requests actually queue, which may not be where the org chart says.</li>
+      <li><strong>Score the three shapes for your team.</strong> Use the four criteria from step 2, or replace one with a criterion that matters more for you, and write a reason for each score.</li>
+      <li><strong>Read one of the three positions in full.</strong> Bernhardsson, Vaughan or Zaiss. Write one sentence on where you agree and one on what their context had that yours does not.</li>
+      <li><strong>Write your revisit trigger.</strong> One observable event that would make you redraw the shape. Share it with the person you report to.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A centralised data team, one team with one queue, mainly optimises for what, and what is its main cost?</p>
+      <button class="qopt" type="button">A · Speed for each business team; its cost is higher salaries</button>
+      <button class="qopt" type="button">B · Context in each business team; its cost is a weaker career path</button>
+      <button class="qopt" type="button">C · Consistency, one definition of each thing; its cost is speed, because every request waits in one queue</button>
+      <button class="qopt" type="button">D · Lower coordination; its cost is that nobody reviews the work</button>
+      <p class="qwhy">One team and one queue keep definitions consistent. The price is waiting time, which is the cost Vaughan names: "The biggest issue with a centralized model is speed."</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">2 · In Bernhardsson's position, where do the reporting line and the work line sit?</p>
+      <button class="qopt" type="button">A · Both with the business team, so the analyst is fully embedded</button>
+      <button class="qopt" type="button">B · Reporting line centralised with a manager who understands data; work management decentralised with the business</button>
+      <button class="qopt" type="button">C · Both with the central data team, with all work through one queue</button>
+      <button class="qopt" type="button">D · Reporting line with the business, work line with the head of data</button>
+      <p class="qwhy">He argues for "centralization the reporting structure, but keeping the work management decentralized". It is one practitioner's opinion, not a study.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Bernhardsson, Vaughan and Zaiss take different positions on team shape. What is the fair reading?</p>
+      <button class="qopt" type="button">A · Hub-and-spoke wins, because it appears in the most posts</button>
+      <button class="qopt" type="button">B · Zaiss is right, because his post is the most recent</button>
+      <button class="qopt" type="button">C · Centralised wins, because consistency matters most</button>
+      <button class="qopt" type="button">D · No study settles it; choose by your context, write down why, and set a trigger for revisiting the shape</button>
+      <p class="qwhy">All three are practitioner opinions. With no study to settle the question, the defensible move is a context-specific choice with a written revisit trigger.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Centralised reporting, decentralised work</span><span class="note">Bernhardsson (2021), "Building a data team at a mid-stage startup: a short story", read 2026-12-05; a practitioner's opinion</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The speed cost of a central team, and SnapTravel's five structures</span><span class="note">Vaughan (2024), "How to structure your data team", dbt Labs, read 2026-12-05; a practitioner's opinion</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The limits of hybrid models and coordination cost</span><span class="note">Zaiss (2025), "Hybrid data team models aren't a panacea", read 2026-12-05; a practitioner's opinion</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The three-shape frame and the two lines per person</span><span class="note">A working frame for these sessions, not a published standard</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fairlight's year-one shape and its scores</span><span class="note">Constructed example; the 0-2 scores are judgments, not measurements</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page carries a tier: read at source, reported through a named secondary source, or constructed for Fairlight.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three shapes</b><span>Centralised (one queue), embedded (sits in and reports into the business), hub-and-spoke (hub owns platform and standards, spokes sit with teams).</span></div>
+      <div class="cheat-item"><b>What each buys</b><span>Central buys consistency, embedded buys speed and context, hub-and-spoke tries both and pays in coordination.</span></div>
+      <div class="cheat-item"><b>Two lines per person</b><span>Reporting line: who hires, reviews and promotes. Work line: who brings the problem. They can end in different places.</span></div>
+      <div class="cheat-item"><b>Moving the reporting line</b><span>Changes career path, standards and who reviews the work, even if the desk stays put.</span></div>
+      <div class="cheat-item"><b>The disagreement</b><span>Three practitioners, three positions, no study. Choose for your context and say why.</span></div>
+      <div class="cheat-item"><b>Revisit trigger</b><span>An observable event that makes you redraw the shape, written into the plan.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Fairlight knows who it hires first and how the team is shaped. Session 3 writes one Fairlight job description that filters before the interview: outcomes instead of tool lists, must-haves kept honest, level signals, and wording that does not quietly shrink the pool.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="01-the-first-hire-decides-the-next-five.html">← Prev: The first hire decides the next five</a> &nbsp;·&nbsp; <a href="03-a-job-description-that-filters.html">Next: A job description that filters before the interview →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

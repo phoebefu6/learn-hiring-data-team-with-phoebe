@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Outcomes instead of tool lists, four musts and three nice-to-haves, level signals from the UK Digital and Data framework, and wording that narrows the pool by accident. Rewrite the constructed Fairlight data engineer job description.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="A job description that filters before the interview - learn hiring data team with phoebe">
+<meta property="og:description" content="Session 3 of 6. Write the outcomes first, cut the musts to four, signal the level, and fix the wording that quietly shrinks your pool.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/courses/03-a-job-description-that-filters.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A job description that filters before the interview - learn hiring data team with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. Outcomes over tool lists, four musts, level signals, and wording.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · A job description that filters before the interview - learn hiring data team with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-hiring-data-team-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Hiring &amp; Building a Data Team with Phoebe · Session 3 of 6</div>
+    <h1>A job description that <span class="accent">filters before the interview</span></h1>
+    <p class="sub">A job description is the first stage of your interview loop, and the only one you run on every person who sees the vacancy. Most data job ads filter on the wrong thing: a list of ten tools that any keyword-stuffed CV can match. Tonight we write the outcomes first, cut the must-haves to four, signal the level in plain words, and take out the wording that quietly shrinks the pool. Then we rewrite Fairlight's data engineer ad from the tool list up.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Core</span>
+      <span class="chip audience">Data and analytics leads, heads of data, business leaders building a team</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Outcomes, musts, wording</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: rewrite one Fairlight JD</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 1 chose Fairlight's first hire: a data engineer who can also build the first modelled tables. Session 2 put that person in a hub-and-spoke team reporting to Tom, the head of data. Now the hire needs an advert. In the Constructed Fairlight example, the draft HR handed Tom is the usual one: a wall of tools, "rockstar", "10+ years". It will attract plenty of applicants and tell Tom almost nothing about which of them have done the work. Tonight we turn it into a page that does some of the interviewing for you.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-page job description for Fairlight's data engineer, built on three 12-month outcomes, four musts you will actually test, three nice-to-haves and a level signal in the framework's own words, plus a six-step method and a scorecard you can run on any ad your team is about to post.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers outcomes instead of tool lists</span>
+      <h2>Write what the hire must deliver, not what they must have heard of</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A tool list filters on vocabulary. Anyone who has read the right blog posts can put "Spark, Kafka, Airflow, dbt" on a CV, and plenty of people who have built excellent pipelines used different tools to do it. An outcome filters on experience: either the candidate has landed data from an operational system into a warehouse on a schedule and kept it running, or they have not, and they can tell from reading your ad which one they are.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two versions of the same Fairlight data engineer vacancy side by side. Left, the tool list: ten tool names (Python, SQL, Spark, Kafka, Airflow, dbt, Snowflake, AWS, Docker, Tableau), plus rockstar and 10-plus-years wording; it filters on vocabulary, whether the CV has the words. Right, the outcomes: by month 6 both source systems landed daily; by month 12 the analyst's 24 extract hours a week brought down and the first modelled tables for claims in use; it filters on whether the candidate has done this work before.">
+        <defs>
+          <filter id="s3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3aH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3aL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3aK { font: 600 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3aS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s3aA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s3aB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3aN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s3aH" x="30" y="26">SAME VACANCY, TWO DIFFERENT FILTERS</text>
+        <text class="s3aS" x="330" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s3aSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="46" width="390" height="280" rx="12" transform="rotate(-0.4 225 186)" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="460" y="46" width="390" height="280" rx="12" transform="rotate(0.4 655 186)" fill="#F8EEED"/>
+          <rect x="44" y="106" width="66" height="24" rx="6" transform="rotate(-2 77 118)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="118" y="106" width="66" height="24" rx="6" transform="rotate(1.5 151 118)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="192" y="106" width="66" height="24" rx="6" transform="rotate(-1 225 118)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="266" y="106" width="66" height="24" rx="6" transform="rotate(2 299 118)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="340" y="106" width="66" height="24" rx="6" transform="rotate(-1.5 373 118)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="44" y="140" width="66" height="24" rx="6" transform="rotate(1 77 152)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="118" y="140" width="66" height="24" rx="6" transform="rotate(-2 151 152)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="192" y="140" width="66" height="24" rx="6" transform="rotate(1.5 225 152)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="266" y="140" width="66" height="24" rx="6" transform="rotate(-1 299 152)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="340" y="140" width="66" height="24" rx="6" transform="rotate(2 373 152)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="44" y="240" width="362" height="70" rx="10" transform="rotate(0.3 225 275)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="474" y="240" width="362" height="70" rx="10" transform="rotate(-0.3 655 275)" fill="#E6C36A"/>
+          <path d="M424 186 L452 186" marker-end="url(#s3aAr)"/>
+        </g>
+
+        <text class="s3aH" x="48" y="72">BEFORE: THE TOOL LIST</text>
+        <text class="s3aS" x="48" y="92">what the ad asks the candidate to have heard of</text>
+        <text class="s3aK" x="77" y="122" text-anchor="middle">Python</text>
+        <text class="s3aK" x="151" y="122" text-anchor="middle">SQL</text>
+        <text class="s3aK" x="225" y="122" text-anchor="middle">Spark</text>
+        <text class="s3aK" x="299" y="122" text-anchor="middle">Kafka</text>
+        <text class="s3aK" x="373" y="122" text-anchor="middle">Airflow</text>
+        <text class="s3aK" x="77" y="156" text-anchor="middle">dbt</text>
+        <text class="s3aK" x="151" y="156" text-anchor="middle">Snowflake</text>
+        <text class="s3aK" x="225" y="156" text-anchor="middle">AWS</text>
+        <text class="s3aK" x="299" y="156" text-anchor="middle">Docker</text>
+        <text class="s3aK" x="373" y="156" text-anchor="middle">Tableau</text>
+        <text class="s3aL" x="48" y="194">"Rockstar engineer who crushes it"</text>
+        <text class="s3aL" x="48" y="214">"10+ years, fast-paced, work hard, play hard"</text>
+        <text class="s3aA" x="60" y="264">FILTERS ON</text>
+        <text class="s3aL" x="60" y="288">vocabulary: does the CV have the words?</text>
+
+        <text class="s3aH" x="478" y="72">AFTER: THE OUTCOMES</text>
+        <text class="s3aS" x="478" y="92">what the hire must have delivered, and when</text>
+        <text class="s3aA" x="478" y="122">BY MONTH 6</text>
+        <text class="s3aL" x="478" y="142">both source systems landed daily</text>
+        <text class="s3aA" x="478" y="172">BY MONTH 12</text>
+        <text class="s3aL" x="478" y="192">the analyst's 24 extract hours a week, down</text>
+        <text class="s3aL" x="478" y="212">first modelled tables for claims in use</text>
+        <text class="s3aB" x="490" y="264">FILTERS ON</text>
+        <text class="s3aB" x="490" y="288">has the candidate done this work before?</text>
+
+        <text class="s3aN" x="30" y="352">One ad screens for keywords; the other screens for evidence of delivery. Same role, same salary band.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a tool list asks "have you heard of this?", an outcome asks "have you done this?", and only the second one filters</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Write the 12-month outcomes first<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>This is constructed reasoning and common practitioner practice, not a finding from a study, so treat it as a working method. Before a single requirement goes on the page, write down what has to be true in 12 months for this hire to have been worth it. Three outcomes, each something you could check on a Tuesday afternoon.</p>
+        <p>For Fairlight's data engineer the outcomes come straight from session 1's chain: both source systems, policy admin and claims, landed daily; the analyst's 24 extract hours a week brought down; the first modelled tables for claims in use. Everything else on the page has to earn its place by helping someone reach those three.</p>
+        <p>Outcomes do two jobs at once. A strong candidate reads them and recognises their own last year. A weak one reads them and can see the gap. Both decisions happen before anyone on your team spends an hour.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Tools still belong, lower down<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Dropping the tool list as a gate does not mean hiding your stack. Candidates want to know what they will work with, and an honest "today we have two operational databases, CSV exports and no warehouse; you will help choose what comes next" is more useful than ten logos. Name the stack as context, near the bottom, and say which parts are decided and which are open.</p>
+        <p>The roles themselves are increasingly described by work rather than by tools. dbt Labs, whose own product is a tool, still describes analytics engineers as people who "spend their time transforming, testing, deploying, and documenting data". That is a role defined by verbs. Borrow the habit: the verbs go in the musts, the nouns go in the context.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A government framework that leads with the work.</strong> The UK Government Digital and Data capability framework defines each data role by what it does. The analytics engineer "transforms data relevant to the organisation into structures that enable analysis and decision-making"; the data engineer "develops and constructs data products and services, and integrates them into systems and business processes". Neither line names a product. Tools come and go across the life of a framework; the work stays recognisable.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers must-have, nice-to-have and level signals</span>
+      <h2>Every must-have is a filter you chose</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A must-have is not a wish. It is an instruction to every reader who lacks it: do not apply. That makes each one a filter you are choosing to run on the whole pool before you meet anyone, and you cannot see the people it removed. Nice-to-haves work differently: they sit beside the funnel and only weigh in once someone is in the loop.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A funnel of the applicant pool for Fairlight's data engineer. The top band is everyone who reads the ad. Each of four must-haves narrows the band below it: landed data on a schedule, writes and tests SQL models, kept a pipeline running, explains trade-offs. The bottom is the group invited to the loop. Three nice-to-haves, insurance domain, dbt or similar, and a cloud warehouse, sit to the right of the funnel and do not narrow it. Widths are illustrative, not measured.">
+        <defs>
+          <filter id="s3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#774746" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3bH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3bL { font: 600 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3bS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s3bA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s3bB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3bN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s3bH" x="30" y="26">WHAT FOUR MUSTS DO TO THE POOL</text>
+        <text class="s3bS" x="380" y="26">Constructed Fairlight example · illustrative, not measured</text>
+
+        <g filter="url(#s3bSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 50 L630 50 L590 94 L70 94 Z" fill="url(#s3bHc)"/>
+          <path d="M70 100 L590 100 L550 144 L110 144 Z" fill="#FFFFFF"/>
+          <path d="M110 150 L550 150 L515 194 L145 194 Z" fill="#FFFFFF"/>
+          <path d="M145 200 L515 200 L482 244 L178 244 Z" fill="#FFFFFF"/>
+          <path d="M178 250 L482 250 L452 294 L208 294 Z" fill="#FFFFFF"/>
+          <rect x="208" y="304" width="244" height="40" rx="10" transform="rotate(-0.5 330 324)" fill="#E6C36A"/>
+          <rect x="660" y="148" width="190" height="38" rx="8" transform="rotate(1.5 755 167)" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="660" y="196" width="190" height="38" rx="8" transform="rotate(-1.5 755 215)" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="660" y="244" width="190" height="38" rx="8" transform="rotate(1 755 263)" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <path d="M66 236 L66 292" marker-end="url(#s3bAr)"/>
+        </g>
+
+        <rect x="220" y="64" width="220" height="20" rx="6" fill="#FFFFFF"/>
+        <text class="s3bL" x="330" y="78" text-anchor="middle">everyone who reads the ad</text>
+        <text class="s3bL" x="330" y="126" text-anchor="middle">must 1 · landed data on a schedule</text>
+        <text class="s3bL" x="330" y="176" text-anchor="middle">must 2 · writes and tests SQL models</text>
+        <text class="s3bL" x="330" y="226" text-anchor="middle">must 3 · kept a pipeline running</text>
+        <text class="s3bL" x="330" y="276" text-anchor="middle">must 4 · explains trade-offs</text>
+        <text class="s3bB" x="330" y="328" text-anchor="middle">invited to the loop</text>
+
+        <text class="s3bA" x="30" y="214">each must</text>
+        <text class="s3bA" x="30" y="228">narrows</text>
+
+        <text class="s3bA" x="660" y="120">NICE-TO-HAVES</text>
+        <text class="s3bS" x="660" y="136">beside the funnel, not in it</text>
+        <text class="s3bL" x="674" y="171">nice · insurance domain</text>
+        <text class="s3bL" x="674" y="219">nice · dbt or similar</text>
+        <text class="s3bL" x="674" y="267">nice · a cloud warehouse</text>
+        <text class="s3bS" x="660" y="304">weigh in the loop, never cut</text>
+
+        <text class="s3bN" x="30" y="372">Illustrative, not measured: relative widths only. Each must is a filter applied before any interview.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every must-have cuts the pool before you meet anyone, so four already cut hard; nice-to-haves never cut at all</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four musts, three nice-to-haves, no more<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>This is a working rule, not a published standard. The numbers are a discipline, chosen because they force a ranking. Past four musts, two things go wrong. Each extra must removes people you will never see, including some who would have been excellent. And every must you list is a promise to test it in the loop; seven musts need seven pieces of evidence, which either bloats the loop or leaves most of them unchecked.</p>
+        <p>The test for a must: will you reject an otherwise strong candidate who lacks it, and do you know which loop stage will check it? If either answer is no, it is a nice-to-have. Fairlight's four survive because each maps to a stage from session 4: the job knowledge test, the work sample, the structured interview or the reference check.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Level signals, in the framework's own words<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Candidates decide whether to apply partly on level, and "senior" means something different in every company. The UK Government Digital and Data framework gives each level a one-line description that you can borrow almost word for word:</p>
+        <table class="clean">
+          <tr><th>Role and level</th><th>Framework wording (quoted)</th><th>What it signals</th></tr>
+          <tr><td>Data analyst</td><td>"contributes to the planning, analysis and implementation of data"</td><td>works inside a plan someone else sets</td></tr>
+          <tr><td>Senior data analyst</td><td>"leads data analysis in a team or across an area"</td><td>sets the plan for an area</td></tr>
+          <tr><td>Analytics engineer</td><td>"develops and tests data models" assigned by more senior analytics engineers</td><td>builds models to someone else's design</td></tr>
+          <tr><td>Senior analytics engineer</td><td>"oversees the development and testing of data models"</td><td>directs others' modelling work</td></tr>
+        </table>
+        <p>Put one such line under the title. "Owns a pipeline end to end; does not yet lead others" tells a principal engineer not to bother and tells a capable mid-level engineer that this is their job. The verbs, contributes, leads, oversees, carry the level better than a years-of-experience number does.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Levels as a system live elsewhere<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Here a level signal is one line in one advert. Building a full career ladder, levelling your current team and running promotions against it is a performance management system, and it is taught in <a href="https://phoebefu6.github.io/learn-performance-management-with-phoebe/courses/a3-ladders-and-levelling.html">Learn Performance Management: ladders and levelling</a>. That side owns the ladder; this side only borrows a rung's wording to tell the right candidates to apply.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>An ad for a level that does not exist.</strong> The UK framework lists the machine learning engineer role at senior and lead levels only. A "junior ML engineer" advert is therefore asking for something the framework does not define: someone who "develops, assures and maintains machine learning models" for products, without the seniority the framework assumes that work needs. If you want a junior, the honest ad is probably for a data scientist or data engineer at entry level, with ML as a growth path.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers wording that narrows the pool by accident</span>
+      <h2>Words that change who applies</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Some filters are ones you never meant to set. The adjectives around the requirements, "dominant", "competitive", "rockstar", carry a picture of who belongs, and readers who do not see themselves in it apply less. The best-known evidence comes from one set of studies, and it is worth reading carefully for what it found and what it did not.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Women's ratings of masculine-worded versus neutral or feminine-worded job ads, as reported by the Harvard Kennedy School Gender Action Portal summary of Gaucher, Friesen and Kay 2011. Job appeal on a 6-point scale: 4.16 masculine-worded versus 4.50 neutral or feminine. Anticipated belonging on a 7-point scale: 3.98 versus 4.31. Perceived own skill: 4.89 versus 4.99, no meaningful change. Wording moved appeal and belonging, not perceived ability.">
+        <defs>
+          <filter id="s3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s3cH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3cL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3cS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s3cA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s3cB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3cN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s3cH" x="30" y="26">WHAT MASCULINE WORDING CHANGED, AS REPORTED</text>
+        <text class="s3cS" x="30" y="44">Gaucher, Friesen and Kay (2011), reported via the Harvard Kennedy School Gender Action Portal summary</text>
+
+        <g filter="url(#s3cSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="230" y="68" width="305" height="18" rx="4" transform="rotate(0.3 382 77)" fill="#FFFFFF"/>
+          <rect x="230" y="92" width="330" height="18" rx="4" transform="rotate(-0.3 395 101)" fill="#F8EEED"/>
+          <path d="M230 120 L670 120"/>
+          <rect x="230" y="156" width="250" height="18" rx="4" transform="rotate(0.3 355 165)" fill="#FFFFFF"/>
+          <rect x="230" y="180" width="271" height="18" rx="4" transform="rotate(-0.3 365 189)" fill="#F8EEED"/>
+          <path d="M230 208 L670 208"/>
+          <rect x="230" y="278" width="300" height="30" rx="8" transform="rotate(-0.5 380 293)" fill="#E6C36A"/>
+          <rect x="770" y="150" width="70" height="80" rx="6" transform="rotate(3 805 190)" fill="#FFFFFF"/>
+          <path d="M782 170 L828 170"/>
+          <path d="M782 186 L822 186"/>
+          <path d="M782 202 L826 202"/>
+        </g>
+
+        <text class="s3cL" x="30" y="84">Job appeal</text>
+        <text class="s3cS" x="30" y="102">6-point scale</text>
+        <text class="s3cS" x="545" y="81">4.16 · masculine-worded</text>
+        <text class="s3cL" x="570" y="105">4.50 · neutral or feminine</text>
+        <text class="s3cA" x="226" y="134">0</text>
+        <text class="s3cA" x="664" y="134">6</text>
+
+        <text class="s3cL" x="30" y="172">Anticipated belonging</text>
+        <text class="s3cS" x="30" y="190">7-point scale</text>
+        <text class="s3cS" x="490" y="169">3.98 · masculine-worded</text>
+        <text class="s3cL" x="511" y="193">4.31 · neutral or feminine</text>
+        <text class="s3cA" x="226" y="222">0</text>
+        <text class="s3cA" x="664" y="222">7</text>
+        <text class="s3cS" x="780" y="246">the ad</text>
+
+        <text class="s3cL" x="30" y="256">Perceived own skill</text>
+        <text class="s3cS" x="30" y="274">scale not in summary</text>
+        <text class="s3cL" x="230" y="262">4.89 masculine-worded vs 4.99 neutral or feminine</text>
+        <text class="s3cB" x="244" y="298">no meaningful change in perceived ability</text>
+
+        <text class="s3cN" x="30" y="334">Reported figures. Wording moved appeal and belonging; it did not move how able women judged themselves.</text>
+        <text class="s3cS" x="30" y="354">Bars start at zero on each row's own scale, so rows are not comparable with each other.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - masculine wording lowered appeal and belonging while perceived skill stayed put: the ad changed who felt welcome, not who felt able</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the study found, and how far it goes<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Gaucher, Friesen and Kay (2011), JPSP 101(1), reported here through the Harvard Kennedy School Gender Action Portal summary, because the paper itself could not be read at source. The set has five studies: two counted gendered wording in real adverts (493 online ads and 3,640 university co-op ads) and three were experiments in which people rated ads that differed only in wording.</p>
+        <p>The reported result is specific. Women rated masculine-worded ads as less appealing (4.16 vs 4.50 on a 6-point scale) and anticipated less belonging (3.98 vs 4.31 on a 7-point scale). Their judgement of their own skill for the job barely moved (4.89 vs 4.99). The mechanism is belonging, not confidence: the words told readers who the team was for.</p>
+        <p>How far it goes: this is one study set from 2011, read through a secondary summary. Later replications exist in the literature and are not covered here, so do not treat the effect sizes as settled for your market or your decade. What survives that caution is cheap to act on: describe the work, drop the superlatives, and you lose nothing a good candidate needed to read.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What you may put in a job ad depends on where you hire<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Employment law differs by country: what you may and may not put in a job ad is a question for local HR or legal advice. Rules on age, experience requirements, protected characteristics and pay transparency vary, and they change. Check before you post, every time you hire in a new place.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>AI-assisted drafting, and how candidates read your ad<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Using an AI assistant to draft or check job descriptions across any role is an HR workflow, taught in <a href="https://phoebefu6.github.io/learn-ai-hr-with-phoebe/courses/b2-role-and-jd.html">Learn AI + HR: role and job description</a>. That side owns the workflow; this side owns the data team's own decisions about what the page must filter for. Whatever drafts the words, the outcomes and musts are yours to set.</p>
+        <p>The other side of the page is the reader. How candidates decode a job description, and prepare for the loop it promises, is the candidate's view in <a href="https://phoebefu6.github.io/learn-interview-prep-with-phoebe/">Learn Interview Prep</a>. Reading one of its sessions is a fast way to see your ad as a candidate will.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The wording was already there.</strong> In the counting studies of Gaucher et al. (2011), the Gender Action Portal summary reports that ads in male-dominated professional fields used more masculine wording than ads in female-dominated ones: 97% vs 70% as the summary prints it (reported). Nobody wrote those ads to keep anyone out. The wording came with the field's habits, which is exactly why a deliberate wording pass belongs in every rewrite.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Rewrite one Fairlight job description</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You will rewrite the advert for Fairlight's first hire, the data engineer who can also build the first modelled tables, from the tool list HR drafted to a one-page description that filters. Every Fairlight detail is part of the Constructed Fairlight example; your role, outcomes and musts will differ. A notes file is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the rewritten one-page Fairlight data engineer job description, seven blocks from top to bottom: title and level signal; the problem in two lines; three 12-month outcomes, highlighted; four musts, each tested in the loop; three nice-to-haves; how the loop works, naming job knowledge test, work sample, structured interview and reference check; and the team, reporting to Tom in a hub-and-spoke shape. Notes on the right say what each block filters for. Internal interviewer hours are never printed in the ad.">
+        <defs>
+          <filter id="s3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s3dH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3dL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s3dS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s3dA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s3dB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s3dN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s3dH" x="30" y="26">ONE PAGE, SEVEN BLOCKS</text>
+        <text class="s3dS" x="330" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s3dSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="46" width="480" height="500" rx="10" transform="rotate(-0.3 280 296)" fill="#FFFFFF"/>
+          <path d="M488 36 L488 72 C488 80, 502 80, 502 72 L502 42 C502 36, 494 36, 494 42 L494 66"/>
+          <path d="M56 116 L504 116"/>
+          <rect x="52" y="188" width="456" height="86" rx="8" transform="rotate(0.3 280 231)" fill="#E6C36A"/>
+          <path d="M56 284 L504 284"/>
+          <path d="M56 350 L504 350"/>
+          <path d="M56 400 L504 400"/>
+          <path d="M56 466 L504 466"/>
+          <path d="M56 182 L504 182"/>
+          <path d="M528 84 L552 84"/>
+          <path d="M528 150 L552 150"/>
+          <path d="M528 224 L552 224"/>
+          <path d="M528 318 L552 318"/>
+          <path d="M528 384 L552 384"/>
+          <path d="M528 434 L552 434"/>
+          <path d="M528 500 L552 500"/>
+        </g>
+
+        <text class="s3dA" x="56" y="70">TITLE + LEVEL SIGNAL</text>
+        <text class="s3dL" x="56" y="88">Data engineer · builds the first modelled tables too</text>
+        <text class="s3dS" x="56" y="104">owns a pipeline end to end; does not yet lead others</text>
+
+        <text class="s3dA" x="56" y="136">THE PROBLEM, IN TWO LINES</text>
+        <text class="s3dS" x="56" y="154">Two systems, CSV extracts, no warehouse. Our only analyst</text>
+        <text class="s3dS" x="56" y="170">spends 24 of 40 hours a week pulling and cleaning extracts.</text>
+
+        <text class="s3dB" x="66" y="208">12-MONTH OUTCOMES</text>
+        <text class="s3dL" x="66" y="228">1 · policy admin and claims landed daily, monitored</text>
+        <text class="s3dL" x="66" y="246">2 · the analyst's 24 extract hours a week, cut hard</text>
+        <text class="s3dL" x="66" y="264">3 · first modelled claims tables in weekly use</text>
+
+        <text class="s3dA" x="56" y="304">FOUR MUSTS, EACH TESTED IN THE LOOP</text>
+        <text class="s3dS" x="56" y="322">landed data on a schedule · writes and tests SQL models</text>
+        <text class="s3dS" x="56" y="338">kept a pipeline running · explains trade-offs to owners</text>
+
+        <text class="s3dA" x="56" y="370">THREE NICE-TO-HAVES</text>
+        <text class="s3dS" x="56" y="388">insurance domain · dbt or similar · a cloud warehouse</text>
+
+        <text class="s3dA" x="56" y="420">HOW THE LOOP WORKS</text>
+        <text class="s3dS" x="56" y="438">job knowledge test, work sample, structured interview,</text>
+        <text class="s3dS" x="56" y="454">reference check</text>
+
+        <text class="s3dA" x="56" y="486">THE TEAM</text>
+        <text class="s3dS" x="56" y="504">reports to Tom, the head of data; hub-and-spoke,</text>
+        <text class="s3dS" x="56" y="520">with analysts sitting in claims and underwriting</text>
+
+        <text class="s3dS" x="560" y="80">tells seniors and juniors, in one line,</text>
+        <text class="s3dS" x="560" y="96">whether this is their job</text>
+        <text class="s3dS" x="560" y="154">the honest pitch: what is broken today</text>
+        <text class="s3dL" x="560" y="228">the filter that matters most:</text>
+        <text class="s3dL" x="560" y="246">has the candidate done this work?</text>
+        <text class="s3dS" x="560" y="322">four, because each one shrinks the pool</text>
+        <text class="s3dS" x="560" y="388">beside the musts: they never cut anyone</text>
+        <text class="s3dS" x="560" y="438">stages named; internal hours never printed</text>
+        <text class="s3dS" x="560" y="504">who they work with, and who they report to</text>
+
+        <text class="s3dN" x="30" y="574">Constructed Fairlight example. Your JD's outcomes, musts and loop will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the outcomes block carries the filter; every other block either sets context or tells the right people to apply</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Start from the tool-list draft.</strong> Here is the advert HR drafted for Tom. Read it as a candidate would and notice what it does not say: what is broken, what success looks like, who the hire works with. For your own team, paste in the last data ad you posted.</p>
+        <div class="prompt-box bad"><span class="label">Before · the tool-list draft (Constructed Fairlight example)</span>Rockstar Data Engineer wanted!
+We are a fast-paced, competitive team looking for a ninja who crushes it.
+Requirements:
+- 10+ years of experience
+- Python, SQL, Spark, Kafka, Airflow, dbt, Snowflake, AWS, Docker, Tableau
+- Expert in big data, streaming and machine learning
+- Work hard, play hard</div>
+      </div>
+      <div class="step">
+        <p><strong>Write three outcomes at 12 months.</strong> Start from session 1's memo: what does this hire unblock? Make each outcome checkable by someone outside the data team.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · three 12-month outcomes (Constructed Fairlight example)</span>By month 6:  policy admin and claims data landed daily in one queryable place,
+             with monitoring that tells us when a load fails
+By month 12: the analyst's 24 hours a week of CSV extracts brought down sharply
+By month 12: the first modelled, tested claims tables in weekly use by the
+             claims dashboard</div>
+      </div>
+      <div class="step">
+        <p><strong>Cut the musts to four, and name the stage that tests each.</strong> List every requirement you are tempted to include, then keep only those you would reject a strong candidate for lacking and can check in the loop. Everything else becomes a nice-to-have or context.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · four musts, each mapped to a loop stage (Constructed Fairlight example)</span>Must                                              Tested by
+1  Has landed data from an operational system      job knowledge test
+   into a warehouse on a schedule
+2  Writes and tests SQL transformations            work sample
+3  Has kept a pipeline running that others         structured interview
+   depended on, including the bad mornings
+4  Explains a data trade-off to a non-technical    structured interview,
+   owner                                           reference check
+Nice-to-have: insurance domain; dbt or similar; a cloud warehouse</div>
+      </div>
+      <div class="step">
+        <p><strong>Set the level signal.</strong> Borrow the framework's verbs: contributes, leads, oversees. Fairlight's first engineer will own the work end to end but will not manage anyone in year one, so the signal says exactly that. Drop the "10+ years": it filters on time served, not on the outcomes, and session 4's bench shows what a years-of-experience screen does to a loop.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · the level line (Constructed Fairlight example)</span>Level: you will own our first pipelines end to end, from source to modelled
+table, and make the technical calls. You will not manage people in year one.</div>
+      </div>
+      <div class="step">
+        <p><strong>Do the wording pass.</strong> Remove every superlative and every personality adjective, and replace each with a description of the work. If a sentence would fit any company's advert, cut it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · wording pass, line by line (Constructed Fairlight example)</span>"Rockstar data engineer wanted"     -&gt; "Data engineer, our first data hire"
+"fast-paced, competitive team"      -&gt; "a small team with five open requests"
+"ninja who crushes it"              -&gt; (cut: says nothing about the work)
+"Expert in big data and streaming"  -&gt; (cut: we have two systems and a CRM)
+"Work hard, play hard"              -&gt; "We work normal hours; loads run overnight"</div>
+      </div>
+      <div class="step">
+        <p><strong>Assemble the page.</strong> Seven blocks, one page, in the order of the figure above. The loop block names the four stages so candidates can prepare; the 41.0 interviewer hours per hire that session 4 computed is an internal planning number and stays out of the ad. Keep the result; session 6 reuses it for the other seven hires.</p>
+        <div class="prompt-box good"><span class="label">★ Fairlight's hiring plan, section 3 (Constructed Fairlight example)</span>Fairlight hiring plan, section 3: one job description that filters  (session 3)
+
+Data engineer, our first data hire (also builds the first modelled tables)
+Level: you will own our first pipelines end to end and make the technical
+calls. You will not manage people in year one.
+
+The problem: policy admin and claims data live in two systems with no
+warehouse. Our only analyst spends 24 of 40 hours a week on CSV extracts.
+
+In 12 months you will have:
+  1  landed policy admin and claims data daily, with monitoring (by month 6)
+  2  brought the analyst's extract hours down sharply
+  3  put the first modelled, tested claims tables into weekly use
+
+You must have:                             You might also bring:
+  - landed operational data on a schedule    - insurance or claims data
+  - written and tested SQL transformations   - dbt or a similar tool
+  - kept a pipeline running others rely on   - a cloud warehouse
+  - explained a trade-off to a non-expert
+
+How we hire: a short job knowledge test, a work sample, a structured
+interview scored against a written guide, and a reference check.
+
+The team: you report to Tom, the head of data. Analysts sit with claims
+and underwriting and share your tables. Today: two operational databases,
+CSV exports, a marketing CRM. You will help choose what comes next.</div>
+      </div>
+    </div>
+
+    <div class="scorecard" data-title="Does your JD filter? Five rows" data-foot="Score the next ad your team is about to post. A row at 0 is a filter you are running by accident.">
+      <div class="sc-row"><div class="sc-q">Outcomes come before requirements
+        <em>Three things that will be true in 12 months, checkable by someone outside the team.</em></div></div>
+      <div class="sc-row"><div class="sc-q">No more than four musts
+        <em>Each one you would reject a strong candidate for lacking.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Every must maps to a loop stage
+        <em>If nothing in the loop tests it, it is a wish, not a must.</em></div></div>
+      <div class="sc-row"><div class="sc-q">The level is signalled in words
+        <em>Contributes, leads or oversees; not a years-of-experience number.</em></div></div>
+      <div class="sc-row"><div class="sc-q">The wording describes work, not personality
+        <em>No superlatives, no "rockstar", nothing that fits any company's ad.</em></div></div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Write the ad and the loop together.</strong> Each must in the advert is a promise that some stage will test it. If you find yourself listing a must the loop cannot check, either add the check or demote the must. Session 4 scores exactly that loop on two published validity tables.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Rewrite one of your own ads.</strong> Take the last data job description your team posted and run the six steps on it: outcomes, four musts with their stages, level line, wording pass, assembled page.</li>
+      <li><strong>Count your musts and their tests.</strong> For each must in your current ad, write the loop stage that checks it. Any must with a blank next to it goes to the nice-to-have list or gets a new check.</li>
+      <li><strong>Borrow a level line.</strong> Open the UK Government Digital and Data role page closest to your vacancy and copy the one-line description for the level you are hiring. Adapt it into your ad's level signal.</li>
+      <li><strong>Read your ad as a candidate.</strong> Ask someone outside the data team to read it and tell you, in one sentence, what the hire will have achieved in a year. If they cannot, your outcomes are not on the page yet.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Why do 12-month outcomes filter better than a list of ten tools?</p>
+      <button class="qopt" type="button">A · Outcomes are shorter, so more people finish reading the ad</button>
+      <button class="qopt" type="button">B · Tools change every year, so a tool list goes out of date before the hire starts</button>
+      <button class="qopt" type="button">C · A tool list filters on vocabulary any CV can match; outcomes let candidates see whether they have done this work before</button>
+      <button class="qopt" type="button">D · Outcomes guarantee that only senior people apply</button>
+      <p class="qwhy">Keywords are easy to copy onto a CV, and strong candidates who used different tools screen themselves out. Outcomes describe the work, so the reader can check their own record against it. Tools still belong on the page as context, lower down.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Tom wants to add a fifth and sixth must-have to Fairlight's ad. What is the strongest reason to push back?</p>
+      <button class="qopt" type="button">A · Each must removes readers before anyone meets them, and each one has to be tested by some stage of the loop, or it is an unchecked wish</button>
+      <button class="qopt" type="button">B · A published standard limits job ads to four requirements</button>
+      <button class="qopt" type="button">C · More musts always make the loop more valid</button>
+      <button class="qopt" type="button">D · Nice-to-haves narrow the pool just as much, so it makes no difference</button>
+      <p class="qwhy">Four is a working rule, not a standard. The reasoning behind it is real: every must is a filter you run on the whole pool, invisibly, and every must is a promise of evidence the loop has to collect. Nice-to-haves do not cut anyone before the loop.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What is the fair reading of Gaucher, Friesen and Kay (2011), as reported?</p>
+      <button class="qopt" type="button">A · Masculine wording made women believe they lacked the skills for the job</button>
+      <button class="qopt" type="button">B · The effect is proven for every country and every decade, so the numbers apply directly to your ad</button>
+      <button class="qopt" type="button">C · Wording had no measurable effect on how women rated the ads</button>
+      <button class="qopt" type="button">D · Masculine wording lowered appeal and anticipated belonging while perceived own skill barely moved; it is one reported study set, and replications are not covered here</button>
+      <p class="qwhy">The reported ratings were 4.16 vs 4.50 for appeal and 3.98 vs 4.31 for belonging, with skill at 4.89 vs 4.99. The mechanism is who feels welcome, not who feels able. It is read through a secondary summary, so hold the sizes loosely and act on the cheap part: describe the work.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Role definitions and level descriptions</span><span class="note">UK Government Digital and Data capability framework, role and level pages (2026), read 2026-12-05</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A role defined by its work</span><span class="note">dbt Labs, "What is analytics engineering?", read 2026-12-05</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Gendered wording in job ads</span><span class="note">Gaucher, Friesen and Kay (2011), JPSP 101(1), reported via the Harvard Kennedy School Gender Action Portal summary; replications not covered</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Four musts, three nice-to-haves</span><span class="note">A working rule for these sessions, not a published standard</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fairlight's job description, before and after</span><span class="note">Constructed example; loop stages from the session 4 interview loop lab</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page carries a tier: read at source, reported through a named secondary source, or constructed for Fairlight.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Outcomes first</b><span>Three things true in 12 months. They filter on "has done this", not "has heard of this".</span></div>
+      <div class="cheat-item"><b>Tools as context</b><span>Name the stack honestly near the bottom; never as a gate.</span></div>
+      <div class="cheat-item"><b>Four musts</b><span>Each one cuts the pool unseen. Keep only what you would reject a strong candidate for lacking.</span></div>
+      <div class="cheat-item"><b>Every must is tested</b><span>Map each to a loop stage. No stage, no must.</span></div>
+      <div class="cheat-item"><b>Level in words</b><span>Contributes, leads, oversees. Borrow the framework's line, not a years number.</span></div>
+      <div class="cheat-item"><b>Wording pass</b><span>Cut superlatives, describe the work. Reported evidence: wording moves belonging, not perceived skill.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The ad promises four stages: a job knowledge test, a work sample, a structured interview and a reference check. Session 4 is the bench: you build Fairlight's interview loop stage by stage and score it on two published validity tables, Schmidt and Hunter (1998) and Sackett, Zhang, Berry and Lievens (2022), watching validity, hours per hire and the share of failed hires move together.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="02-central-embedded-or-hub-and-spoke.html">← Prev: Team shape: central, embedded or hub-and-spoke</a> &nbsp;·&nbsp; <a href="04-the-interview-loop-lab.html">Next: The bench: interview loop lab →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

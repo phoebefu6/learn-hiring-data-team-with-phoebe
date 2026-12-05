@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Build an interview loop and score it live: composite validity on two published validity tables, interviewer hours per hire, and a modelled bad-hire rate. The constructed Fairlight Mutual loop, scored and broken on purpose.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The bench: interview loop lab - learn hiring data team with phoebe">
+<meta property="og:description" content="Session 4 of 6. How much of your interview loop predicts the job? Score it on Schmidt and Hunter 1998 and Sackett et al. 2022, side by side.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/courses/04-the-interview-loop-lab.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The bench: interview loop lab - learn hiring data team with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. Score an interview loop on two published validity tables, live in the page.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · The bench: interview loop lab - learn hiring data team with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-hiring-data-team-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Hiring &amp; Building a Data Team with Phoebe · Session 4 of 6</div>
+    <h1>The bench: <span class="accent">interview loop lab</span></h1>
+    <p class="sub">Most interview loops are built by habit: a recruiter call, a chat with the manager, a chat with the team, "a culture round". Tonight you build Fairlight's loop from stages that have been studied, and the page scores it live on two published validity tables at once: Schmidt and Hunter (1998) and Sackett, Zhang, Berry and Lievens (2022). Three numbers lead: how well the loop predicts the job, how many interviewer hours it costs per hire, and a modelled share of hires who fail. Then we make it worse on purpose.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Bench night</span>
+      <span class="chip audience">Data and analytics leads, heads of data, business leaders building a team</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Validity, composites, hours</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: walk the ladder</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 3 gave Fairlight a job description that filters before anyone is interviewed. Now the loop: the stages a shortlisted candidate goes through, who runs them and how they combine into a decision. In the Constructed Fairlight example, 20 candidates enter the loop for each hire, Tom has 8 hires to make, and his team's interviewer time is the scarcest thing he owns. The question for tonight is the course's second one: how much of the loop actually predicts performance?</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> Fairlight's interview loop, scored on both tables: composite validity 0.73 on Schmidt and Hunter and 0.57 on Sackett et al., 41.0 interviewer hours per hire, and a written reason for every stage it keeps and every stage it drops. Plus the habit of asking of any stage: what does it add that the others do not already measure?</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers operational validity and the two tables that disagree</span>
+      <h2>Two tables, one disagreement</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A selection method's validity is the correlation between its scores and later rated job performance, estimated across many studies and corrected for known distortions. For 25 years the reference table was Schmidt and Hunter (1998). In 2022, Sackett, Zhang, Berry and Lievens re-examined how those corrections had been applied and published a revised table. Most values fell, and the order changed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Operational validity of seven selection methods on two tables. Structured interview .51 in 1998, .42 in 2022. Job knowledge test .48 and .40. Work sample .54 and .33. Cognitive ability test .51 and .31. Integrity test .41 and .31. Unstructured interview .38 and .19. Years of experience .18 and .07. Every value falls; the structured interview becomes the highest, and work samples and cognitive ability fall the most.">
+        <defs>
+          <filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4aH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4aL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4aS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s4aA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s4aV { font: 800 12px Inter, sans-serif; fill: #4E2B2B; }
+          .s4aN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s4aH" x="30" y="26">OPERATIONAL VALIDITY, 1998 TO 2022</text>
+        <text class="s4aS" x="300" y="26">hollow dot = Schmidt and Hunter 1998 · filled dot = Sackett et al. 2022</text>
+
+        <text class="s4aS" x="260" y="58" text-anchor="middle">0</text>
+        <text class="s4aS" x="350" y="58" text-anchor="middle">.10</text>
+        <text class="s4aS" x="440" y="58" text-anchor="middle">.20</text>
+        <text class="s4aS" x="530" y="58" text-anchor="middle">.30</text>
+        <text class="s4aS" x="620" y="58" text-anchor="middle">.40</text>
+        <text class="s4aS" x="710" y="58" text-anchor="middle">.50</text>
+
+        <g filter="url(#s4aSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M260 66 L260 352" stroke="#D8C5C3" stroke-width="1.5"/>
+          <rect x="248" y="76" width="616" height="32" rx="8" fill="#E6C36A" stroke="none"/>
+        </g>
+
+        <text class="s4aL" x="240" y="96" text-anchor="end">Structured interview</text>
+        <text class="s4aL" x="240" y="136" text-anchor="end">Job knowledge test</text>
+        <text class="s4aL" x="240" y="176" text-anchor="end">Work sample</text>
+        <text class="s4aL" x="240" y="216" text-anchor="end">Cognitive ability test</text>
+        <text class="s4aL" x="240" y="256" text-anchor="end">Integrity test</text>
+        <text class="s4aL" x="240" y="296" text-anchor="end">Unstructured interview</text>
+        <text class="s4aL" x="240" y="336" text-anchor="end">Years of experience</text>
+        <!-- scale: x = 260 + v * 900 -->
+        <g fill="none" stroke="#774746" stroke-width="2.5" stroke-linecap="round">
+          <path d="M638 92 L719 92"/>
+          <path d="M620 132 L692 132"/>
+          <path d="M557 172 L746 172"/>
+          <path d="M539 212 L719 212"/>
+          <path d="M539 252 L629 252"/>
+          <path d="M431 292 L602 292"/>
+          <path d="M323 332 L422 332"/>
+        </g>
+        <g stroke="#774746" stroke-width="2">
+          <circle cx="719" cy="92" r="6" fill="#FFFFFF"/><circle cx="638" cy="92" r="6" fill="#774746"/>
+          <circle cx="692" cy="132" r="6" fill="#FFFFFF"/><circle cx="620" cy="132" r="6" fill="#774746"/>
+          <circle cx="746" cy="172" r="6" fill="#FFFFFF"/><circle cx="557" cy="172" r="6" fill="#774746"/>
+          <circle cx="719" cy="212" r="6" fill="#FFFFFF"/><circle cx="539" cy="212" r="6" fill="#774746"/>
+          <circle cx="629" cy="252" r="6" fill="#FFFFFF"/><circle cx="539" cy="252" r="6" fill="#774746"/>
+          <circle cx="602" cy="292" r="6" fill="#FFFFFF"/><circle cx="431" cy="292" r="6" fill="#774746"/>
+          <circle cx="422" cy="332" r="6" fill="#FFFFFF"/><circle cx="323" cy="332" r="6" fill="#774746"/>
+        </g>
+        <text class="s4aV" x="772" y="96">.51 to .42</text>
+        <text class="s4aV" x="772" y="136">.48 to .40</text>
+        <text class="s4aV" x="772" y="176">.54 to .33</text>
+        <text class="s4aV" x="772" y="216">.51 to .31</text>
+        <text class="s4aV" x="772" y="256">.41 to .31</text>
+        <text class="s4aV" x="772" y="296">.38 to .19</text>
+        <text class="s4aV" x="772" y="336">.18 to .07</text>
+
+        <text class="s4aN" x="30" y="378">Each line runs from the 2022 value (filled) up to the 1998 value (hollow). Longer line, bigger revision.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every method falls on the 2022 table, and the structured interview (gold row) moves from tied second to first</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What "operational validity" means, and what it does not<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Both tables report a correlation between a method's scores and supervisors' ratings of overall job performance, averaged over many studies and corrected for the unreliability of those ratings (and, in 1998, for range restriction). A validity of .42 is a statement about a population of hires across many jobs and settings. It is never a promise about one candidate, and the page widget says so on its face.</p>
+        <p>The 2022 table also prints how much each value varies between studies. The structured interview's .42 comes with a standard deviation of .19 and a lower 80% credibility value of .18; the unstructured interview's .19 has a lower value of -.01. In plain words: a well-run structured interview is usually useful, and an unstructured one can be worth nothing in a given setting.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why the tables disagree, and who disagrees with whom<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Sackett et al.'s argument.</strong> Older meta-analyses applied one range-restriction correction to every study, including concurrent studies of current employees where little restriction exists. Their 2023 follow-up describes the result as "substantial overcorrections". Remove the overcorrection and most validities fall: by their own summary, .21 lower for work samples, .20 for cognitive ability and .19 for unstructured interviews.</p>
+        <p><strong>The other side.</strong> Oh, Le and Roth (2023) argue that Sackett et al. underestimate how much restriction exists; Ones and Viswesvaran (2023) disagree that cognitive ability's validity is much lower than previously reported (both reported here through the published exchange). Sackett et al. reply that strong restriction needs conditions they think are rare: an incumbent selection tool correlated above .70 with the predictor and a selection ratio of .10 or lower.</p>
+        <p>The bench does not pick a winner. It shows both tables side by side, so you can see which decisions survive the disagreement and which ones flip with it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A third number for cognitive ability<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Sackett et al.'s 2023 paper adds an update since their 2022 table: Griebe et al. (2022) meta-analysed 113 cognitive ability validity studies run in the 21st century and found a mean corrected validity of .23, which drops cognitive ability from 5th to 12th in their ranking. They suggest the change may reflect the decline of manufacturing work and the rise of team structures. The bench uses the 2022 table value of .31; read .23 as the newest data point in a live argument, not as settled.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The ranking that flipped.</strong> In Schmidt and Hunter's 1998 Table 1, work samples led at .54, with cognitive ability and structured interviews tied at .51. In Sackett et al.'s 2022 Table 3, "structured interviews emerged as the predictor with the highest mean validity", in the words of their 2023 summary, at .42, with job knowledge tests second at .40 and work samples down to .33.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers composite validity: why a stage can add nothing</span>
+      <h2>Stages overlap, so validity does not add up</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A loop is several stages whose scores are combined. If two stages measure much the same thing, the second one mostly re-measures what the first already caught. What a stage adds depends on its own validity and on how strongly it correlates with the stages already in the loop.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. Left: an unstructured chat and a second unstructured round overlap heavily with each other, assumed correlation .69, so their shared slice of job performance barely grows: composite validity .19 to .21 on the 2022 table. Right: a structured interview and a work sample overlap less, assumed correlation .31, so each brings its own slice: composite validity .42 to .46 on the 2022 table.">
+        <defs>
+          <filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#774746" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s4bH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4bL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4bS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s4bV { font: 800 18px Inter, sans-serif; fill: #4E2B2B; }
+          .s4bN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s4bH" x="30" y="26">WHAT A SECOND STAGE ADDS DEPENDS ON OVERLAP</text>
+        <text class="s4bS" x="400" y="26">2022 table · correlations between stages are assumed, see Part 2 cards</text>
+
+        <g filter="url(#s4bSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="400" height="240" rx="12" transform="rotate(-0.4 230 164)" fill="#FFFFFF"/>
+          <rect x="450" y="44" width="400" height="240" rx="12" transform="rotate(0.4 650 164)" fill="#FFFFFF"/>
+          <circle cx="200" cy="150" r="62" fill="#F8EEED"/>
+          <circle cx="236" cy="150" r="62" fill="url(#s4bHc)"/>
+          <circle cx="600" cy="150" r="62" fill="#F8EEED"/>
+          <circle cx="706" cy="150" r="62" fill="#E6C36A"/>
+        </g>
+
+        <text class="s4bL" x="50" y="68">Unstructured + another round</text>
+        <text class="s4bS" x="50" y="230">assumed r = .69 between them:</text>
+        <text class="s4bS" x="50" y="246">the second round re-measures the first</text>
+        <text class="s4bV" x="50" y="272">0.19 to 0.21</text>
+
+        <text class="s4bL" x="470" y="68">Structured + work sample</text>
+        <text class="s4bS" x="470" y="230">assumed r = .31 between them:</text>
+        <text class="s4bS" x="470" y="246">each brings its own evidence</text>
+        <text class="s4bV" x="470" y="272">0.42 to 0.46</text>
+
+        <text class="s4bN" x="30" y="316">Values are the bench's composite validity on the 2022 table, as printed by the widget below.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - heavy overlap means a second stage buys hours, not evidence; little overlap means it buys both</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The formula the bench uses<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Most loops add stage scores with equal weight. For standardised scores, the validity of an equal-weight composite is the sum of the stage validities divided by the square root of the sum of every entry in the stages' correlation matrix (ones on the diagonal). The bench prints that as <strong>composite validity</strong>. It also prints a <strong>best-weighted R</strong>, the multiple correlation you would get with ideal regression weights, as a ceiling.</p>
+        <div class="prompt-box good"><span class="label">★ The two numbers, as computed in hdt-live.js and the Python reference</span>composite validity = sum(v) / sqrt(sum of R over the chosen stages)
+best-weighted R     = sqrt( v' R^-1 v )
+
+v = each stage's validity from the chosen table
+R = correlations between the chosen stages (1 on the diagonal)</div>
+        <p>Equal weights can make a loop worse. Adding a weak stage that overlaps with a strong one drags the average down; the best-weighted R would simply give it a weight near zero. Panels rarely weight that carefully, which is why the bench leads with the equal-weight number.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Which correlations are published, and which are assumed<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Published.</strong> Each stage's correlation with cognitive ability, from the notes to Schmidt and Hunter's Table 1 and repeated by Sackett et al. (2022): work sample .38, structured interview .30, unstructured interview .38, job knowledge .48, integrity 0, experience 0. References were set at 0 by Schmidt and Hunter "in the absence of any data".</p>
+        <p><strong>Assumed.</strong> Correlations between the other stages are not published in the sources read; Sackett et al. (2023) say their updated matrix is "available upon request". The bench assumes each pair shares its cognitive loading (the product of the two correlations with ability), plus .20 between any two job-content assessments (.10 with the integrity test), plus a same-method overlap: take-home and work sample .35, structured and unstructured .25, two unstructured rounds .35. Change those assumptions and the numbers move; the orderings the session relies on are the ones to trust, not the second decimal.</p>
+        <p><strong>Two stages carry labels.</strong> The take-home task has no meta-analysis; the bench gives it the work sample's values, as an assumption. Sackett et al. (2022) excluded reference checks for insufficient information, so the 1998 value of .26 is carried onto the 2022 side and labelled.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Composites hold up better than single methods.</strong> Sackett et al. (2023) report that across all combinations of one to five common predictors, mean validity is .51 on the old values and .47 on the revised ones, and a six-predictor regression composite drops only from .66 to .61. Their conclusion: lower single-method values do not mean selection stopped working, they mean combinations matter more.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers hours per hire and the modelled bad-hire rate</span>
+      <h2>What the loop costs, and what it catches</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Validity is half the decision. The other half is cost in interviewer hours, and what a given validity means in the hires you actually make. The bench computes both: hours from a funnel, and the share of hires expected to fail from a standard selection model. The model is a simplification, labelled as such on the widget.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bad-hire model drawn as a scatter cloud. Horizontal axis: loop score. Vertical axis: later job performance. A vertical line marks the hiring cut, the top 1 in 20 by loop score. A horizontal line marks success, the top half of performance at a 50 percent base rate. Hires are the points right of the cut; failures are hires below the success line. A tilted, narrow cloud means higher validity and fewer failures among hires: 8.1 percent on Fairlight's final loop with the 2022 table, 1.9 percent with the 1998 table, versus 34.5 percent for an unstructured chat alone on the 2022 table.">
+        <defs>
+          <filter id="s4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#774746" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s4cH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4cL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4cS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s4cA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s4cB { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .s4cV { font: 800 16px Inter, sans-serif; fill: #4E2B2B; }
+          .s4cN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s4cH" x="30" y="26">WHO GETS HIRED, AND WHO FAILS, AS VALIDITY CHANGES</text>
+        <text class="s4cS" x="430" y="26">modelled: bivariate normal, top 1 in 20 hired, 50% base rate</text>
+
+        <g filter="url(#s4cSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="424" y="54" width="156" height="142" rx="6" fill="#F8EEED" stroke="none"/>
+          <rect x="424" y="204" width="156" height="122" rx="6" fill="#FEF2F2" stroke="none"/>
+          <path d="M70 330 L580 330"/>
+          <path d="M70 330 L70 50"/>
+          <ellipse cx="290" cy="200" rx="230" ry="70" transform="rotate(-30 290 200)" fill="url(#s4cHc)"/>
+          <path d="M420 54 L420 326" stroke="#774746" stroke-width="2.5"/>
+          <path d="M74 200 L578 200" stroke-dasharray="7 6"/>
+          <rect x="590" y="60" width="260" height="270" rx="12" transform="rotate(0.5 720 195)" fill="#FFFFFF"/>
+        </g>
+
+        <text class="s4cA" x="315" y="354" text-anchor="middle">loop score</text>
+        <text class="s4cA" x="40" y="250" transform="rotate(-90 40 250)">job performance</text>
+        <text class="s4cS" x="420" y="46" text-anchor="middle">hiring cut: top 1 in 20</text>
+        <text class="s4cS" x="80" y="192">success line</text>
+        <text class="s4cL" x="572" y="110" text-anchor="end">hired,</text>
+        <text class="s4cL" x="572" y="126" text-anchor="end">succeeds</text>
+        <text class="s4cB" x="572" y="236" text-anchor="end">hired,</text>
+        <text class="s4cB" x="572" y="252" text-anchor="end">fails</text>
+
+        <text class="s4cH" x="608" y="86">Share of hires who fail</text>
+        <text class="s4cS" x="608" y="106">as printed by the bench</text>
+        <text class="s4cV" x="608" y="140">34.5%</text>
+        <text class="s4cS" x="682" y="140">chat only, 2022</text>
+        <text class="s4cV" x="608" y="178">17.3%</text>
+        <text class="s4cS" x="682" y="178">structured, 2022</text>
+        <text class="s4cV" x="608" y="216">8.1%</text>
+        <text class="s4cS" x="682" y="216">Fairlight, 2022</text>
+        <text class="s4cV" x="608" y="254">1.9%</text>
+        <text class="s4cS" x="682" y="254">Fairlight, 1998</text>
+        <text class="s4cS" x="608" y="296">With zero validity the share</text>
+        <text class="s4cS" x="608" y="312">would be 50%, the base rate.</text>
+
+        <text class="s4cN" x="30" y="386">The tilt of the cloud is the validity. A flatter cloud puts more of the hired points below the success line.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the hiring cut is fixed; validity tilts the cloud, and the tilt decides how many hires land below the success line</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Hours per hire, from the funnel<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each stage has an interviewer cost per candidate and a pass rate (both constructed for Fairlight, both on the widget). Hours per hire = for each stage in order, the candidates who reach it times its hours. Cheap stages early shrink the number who reach the expensive ones.</p>
+        <div class="prompt-box good"><span class="label">★ Fairlight's final loop, 20 candidates per hire (Constructed Fairlight example)</span>Job knowledge test   20 candidates x 0.50 h = 10.0 h   (50% pass)
+Work sample (live)   10 candidates x 2.00 h = 20.0 h   (50% pass)
+Structured interview  5 candidates x 2.00 h = 10.0 h   (50% pass)
+Reference check     2.5 candidates x 0.40 h =  1.0 h
+                                               ------
+Hours per hire                                  41.0 h   (x 8 hires = 328.0 h)</div>
+        <p>That ordering is why adding the job knowledge test to a structured interview and a work sample <em>cuts</em> hours per hire on the bench, from 60.0 to 40.0: the half-hour test halves who reaches the two-hour stages.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The bad-hire model, and its limits<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The bench treats loop score and later job performance as two standard normal variables correlated at the composite validity. Fairlight hires the top 1 in 20 by loop score; "success" means landing in the top half of performance (a 50% base rate). The share of hires who fail is the share of hired points below the success line. This is the classic Taylor-Russell form of the problem, and it is MODELLED: real loops use hurdles, not one combined score, and real performance is not a single number.</p>
+        <p>Change the selection ratio or base rate on the widget and the shares move. The orderings do not: a more valid loop always fails fewer hires at the same cut.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The years-of-experience screen, in numbers<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Years of experience scores .18 on the 1998 table and .07 on the 2022 table (lower 80% credibility value -.07). As a first screen that cuts half the pool, it looks efficient on the bench: hours per hire fall from 20.0 to 12.0 on an unstructured-chat loop. It also cuts, by the model, 4.8 would-be good candidates per hire on the 2022 value (4.4 on the 1998 value) before anyone has met them, and on the 2022 table it lowers composite validity from 0.19 to 0.18. Cheap, fast and nearly blind is still blind.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Structure that saves time, by one company's count.</strong> Google's re:Work guide to structured interviewing reports, from Google's own internal research, that pre-made questions, guides and rubrics save about 40 minutes per interview on average. That is a company reporting on its own process, reported here as such; the point it supports is that structure is not only more valid, it can be cheaper to run.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Walk the ladder, then break it</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">The lab below computes in your browser from the two published tables. Click the ladder buttons left to right and read three things each time: composite validity on both tables, hours per hire, and the modelled share of hires who fail. Every number in the steps is what the widget prints at its defaults (20 candidates per hire, 50% base rate). The hours and pass rates are part of the Constructed Fairlight example; your own loop's numbers will differ.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Composite validity on the ladder, two bars per rung: Schmidt and Hunter 1998 and Sackett et al. 2022. Unstructured chat only .38 and .19. Plus years screen .40 and .18. Structured interview .51 and .42. Plus work sample .65 and .46. Plus job knowledge test .68 and .51. Fairlight final loop .73 and .57. Anti-lever, a second unstructured round, .41 and .21. Hours per hire: 20.0, 12.0, 40.0, 60.0, 40.0, 41.0 and 32.0.">
+        <defs>
+          <filter id="s4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s4dH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4dL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s4dS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s4dA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s4dV { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s4dW { font: 800 11px Inter, sans-serif; fill: #FFFFFF; }
+          .s4dN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s4dH" x="30" y="26">THE LADDER ON BOTH TABLES</text>
+        <text class="s4dS" x="230" y="26">top bar 1998 (light) · bottom bar 2022 (dark) · composite validity</text>
+        <text class="s4dA" x="790" y="52" text-anchor="end">HOURS / HIRE</text>
+
+        <g filter="url(#s4dSk)" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- bar width = value * 600, x from 230 -->
+          <rect x="230" y="62" width="228" height="16" rx="4" fill="#E0C2C1"/>
+          <rect x="230" y="80" width="114" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="108" width="238" height="16" rx="4" fill="#E0C2C1"/>
+          <rect x="230" y="126" width="110" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="154" width="306" height="16" rx="4" fill="#E0C2C1"/>
+          <rect x="230" y="172" width="252" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="200" width="389" height="16" rx="4" fill="#E0C2C1"/>
+          <rect x="230" y="218" width="278" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="246" width="408" height="16" rx="4" fill="#E0C2C1"/>
+          <rect x="230" y="264" width="307" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="292" width="436" height="16" rx="4" fill="#E6C36A"/>
+          <rect x="230" y="310" width="344" height="16" rx="4" fill="#4E2B2B"/>
+          <rect x="230" y="338" width="248" height="16" rx="4" fill="#FEF2F2" stroke="#991B1B" stroke-dasharray="5 4"/>
+          <rect x="230" y="356" width="124" height="16" rx="4" fill="#FEF2F2" stroke="#991B1B" stroke-dasharray="5 4"/>
+        </g>
+
+        <text class="s4dL" x="220" y="83" text-anchor="end">Unstructured chat only</text>
+        <text class="s4dL" x="220" y="129" text-anchor="end">+ years screen</text>
+        <text class="s4dL" x="220" y="175" text-anchor="end">Structured interview</text>
+        <text class="s4dL" x="220" y="221" text-anchor="end">+ work sample</text>
+        <text class="s4dL" x="220" y="267" text-anchor="end">+ job knowledge test</text>
+        <text class="s4dL" x="220" y="313" text-anchor="end">Fairlight final loop</text>
+        <text class="s4dL" x="220" y="359" text-anchor="end">Anti: second chat</text>
+
+        <text class="s4dV" x="466" y="74">0.38</text><text class="s4dV" x="352" y="92">0.19</text>
+        <text class="s4dV" x="476" y="120">0.40</text><text class="s4dV" x="348" y="138">0.18</text>
+        <text class="s4dV" x="544" y="166">0.51</text><text class="s4dV" x="490" y="184">0.42</text>
+        <text class="s4dV" x="627" y="212">0.65</text><text class="s4dV" x="516" y="230">0.46</text>
+        <text class="s4dV" x="646" y="258">0.68</text><text class="s4dV" x="545" y="276">0.51</text>
+        <text class="s4dV" x="674" y="304">0.73</text><text class="s4dV" x="582" y="322">0.57</text>
+        <text class="s4dV" x="486" y="350">0.41</text><text class="s4dV" x="362" y="368">0.21</text>
+
+        <text class="s4dL" x="790" y="83" text-anchor="end">20.0</text>
+        <text class="s4dL" x="790" y="129" text-anchor="end">12.0</text>
+        <text class="s4dL" x="790" y="175" text-anchor="end">40.0</text>
+        <text class="s4dL" x="790" y="221" text-anchor="end">60.0</text>
+        <text class="s4dL" x="790" y="267" text-anchor="end">40.0</text>
+        <text class="s4dL" x="790" y="313" text-anchor="end">41.0</text>
+        <text class="s4dL" x="790" y="359" text-anchor="end">32.0</text>
+
+        <text class="s4dN" x="30" y="392">Red dashed = the anti-lever: 12.0 more hours per hire than the chat alone, for 0.02 to 0.03 more validity.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the gold rung is Fairlight's loop; the red rung shows that repeating a weak method buys hours, not prediction</figcaption>
+    </figure>
+
+    <div id="hdt-lab" class="hdt-bench" aria-live="polite"><p class="hdt-note">The interview loop lab loads here. It needs JavaScript; the numbers in the steps below are what it prints.</p></div>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Start with the habit: unstructured chat only.</strong> Click the first ladder button. Composite validity 0.38 on the 1998 table, 0.19 on the 2022 table. Hours per hire 20.0. The modelled share of hires who fail: 20.1% and 34.5%, against 50% for picking at random. Note which table you would have quoted to your CFO last year.</p>
+      </div>
+      <div class="step">
+        <p><strong>Add the years-of-experience screen.</strong> Hours per hire drop to 12.0, which feels like progress. Now read the gold pill: 4.8 would-be good candidates per hire cut before anyone met them. On the 2022 table, composite validity goes down, from 0.19 to 0.18. On the 1998 table it rises to 0.40. Two tables, two directions: this is the disagreement doing real work.</p>
+      </div>
+      <div class="step">
+        <p><strong>Swap to a structured interview.</strong> One stage, scored on anchors: 0.51 and 0.42, and the 2022 failure share falls to 17.3%. It costs 40.0 hours per hire, double the chat, because two interviewers score every candidate. Session 5 builds the scorecard that makes it structured.</p>
+      </div>
+      <div class="step">
+        <p><strong>Add a work sample, then a job knowledge test.</strong> With the work sample: 0.65 and 0.46, 60.0 hours. Add the job knowledge test, which runs first and halves who reaches the expensive stages: 0.68 and 0.51, and hours fall back to 40.0.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · what you should see on the "+ job knowledge test" rung</span>Schmidt &amp; Hunter 1998    composite 0.68   best-weighted 0.68   fail 3.4%
+Sackett et al. 2022       composite 0.51   best-weighted 0.52   fail 11.5%
+40.0 interviewer hours per hire · 320.0 hours for Fairlight's 8 hires</div>
+      </div>
+      <div class="step">
+        <p><strong>Click "Fairlight final loop".</strong> Job knowledge test, work sample, structured interview, reference check. Composite validity 0.73 and 0.57, failure share 1.9% and 8.1%, 41.0 hours per hire, 328.0 hours for all eight hires. The reference check's 2022 value is carried from 1998 and flagged on its row: read its contribution with that in mind.</p>
+      </div>
+      <div class="step">
+        <p><strong>Break it: the anti-lever.</strong> Click the dashed "another unstructured round" button. Two chats instead of one: 0.41 and 0.21, up only from 0.38 and 0.19, while hours rise from 20.0 to 32.0. The second round re-measures the first. Now tick the second round onto Fairlight's final loop yourself and watch composite validity fall on both tables.</p>
+      </div>
+      <div class="step">
+        <p><strong>Read the best 3-stage loop on each table.</strong> On the 1998 table the bench's search picks cognitive ability test, integrity test and work sample (0.73). On the 2022 table it picks job knowledge test, integrity test and structured interview (0.56). The best loop changes when the table changes: cognitive ability leads on one, the structured interview on the other. Write Fairlight's choice and its reason.</p>
+        <div class="prompt-box good"><span class="label">★ Fairlight's hiring plan, section 4: the loop (Constructed Fairlight example)</span>Loop:    job knowledge test -> work sample -> structured interview -> references
+Scores:  composite validity 0.73 (S&amp;H 1998) / 0.57 (Sackett et al. 2022)
+Cost:    41.0 interviewer hours per hire, 328.0 for 8 hires
+Dropped: years screen (cuts good people, near-zero validity on 2022),
+         second unstructured round (hours, not evidence)
+Watch:   the loop holds its rank on both tables; cognitive ability test
+         left out because its value is the most contested of all</div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Trust the orderings, not the second decimal.</strong> The validities are cited constants, but the correlations between stages are partly assumed and the hours are constructed. The decisions worth taking from the bench are the ones that hold on both tables: structure beats chat, a repeated weak method adds hours, a years screen is nearly blind.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Score your current loop.</strong> Tick the stages you actually run today, set candidates per hire to your nearest option and write down both composite validities and the hours.</li>
+      <li><strong>Find your redundant stage.</strong> Which two stages in your loop measure the same thing? Untick one and note how much validity you lose and how many hours you save.</li>
+      <li><strong>Move one cheap stage earlier.</strong> Reorder in your head: if a short test ran first, how many fewer candidates would reach your longest stage? Compare with the bench's 60.0 to 40.0 example.</li>
+      <li><strong>Write down one stage you cannot defend.</strong> A round that exists because it always has. Session 5 either structures it or retires it.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Why are most validities lower on the Sackett et al. (2022) table than on Schmidt and Hunter (1998)?</p>
+      <button class="qopt" type="button">A · Interviewers have become worse since 1998</button>
+      <button class="qopt" type="button">B · The 2022 authors only studied data jobs</button>
+      <button class="qopt" type="button">C · They argue earlier meta-analyses over-corrected for range restriction, including in concurrent studies; other researchers dispute how much</button>
+      <button class="qopt" type="button">D · The 2022 table uses a different definition of job performance</button>
+      <p class="qwhy">The disagreement is about corrections, not about new data on interviewers. Oh, Le and Roth, and Ones and Viswesvaran, argue the corrections were closer to right; the bench shows both tables rather than choosing.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">2 · A second unstructured round takes the bench from 0.19 to 0.21 on the 2022 table and from 20.0 to 32.0 hours per hire. Why so little gain?</p>
+      <button class="qopt" type="button">A · The second interviewer is less experienced</button>
+      <button class="qopt" type="button">B · The two rounds overlap heavily, so the second mostly re-measures what the first already caught</button>
+      <button class="qopt" type="button">C · The bench caps validity at 0.21</button>
+      <button class="qopt" type="button">D · Unstructured interviews have zero validity</button>
+      <p class="qwhy">What a stage adds depends on its overlap with the stages already in the loop. Repeating the same weak method buys hours, not evidence.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · The years-of-experience screen cuts hours per hire from 20.0 to 12.0. What else does the bench show?</p>
+      <button class="qopt" type="button">A · It raises validity on both tables</button>
+      <button class="qopt" type="button">B · It has no effect on who is hired</button>
+      <button class="qopt" type="button">C · It is the most valid stage on the 2022 table</button>
+      <button class="qopt" type="button">D · It cuts 4.8 would-be good candidates per hire before anyone met them, and lowers 2022 composite validity from 0.19 to 0.18</button>
+      <p class="qwhy">At .07 on the 2022 table, the screen is close to blind: it removes people at random with respect to performance. Cheap is not the same as useful.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">1998 validities and correlations with ability</span><span class="note">Schmidt and Hunter (1998), Psychological Bulletin 124(2), Table 1 and its notes, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">2022 validities, SD and credibility values</span><span class="note">Sackett, Zhang, Berry and Lievens (2022), Journal of Applied Psychology 107(11), Table 3, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Composites, the Griebe update, the reply to critics</span><span class="note">Sackett, Zhang, Berry and Lievens (2023), Industrial and Organizational Psychology 16(3), read at source</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The critics' positions</span><span class="note">Oh, Le and Roth (2023); Ones and Viswesvaran (2023): reported through the published exchange</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Interview time saved by structure</span><span class="note">Google re:Work structured interviewing guide (2026), reporting Google's internal research</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Between-stage correlations, hours, pass rates, bad-hire model</span><span class="note">Assumed or constructed, labelled on the widget; Python reference and browser engine agree on every ladder value</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page carries a tier: read at source, reported through a named secondary source, or constructed for Fairlight.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Operational validity</b><span>Correlation with later rated performance, averaged and corrected. Population-level, never a promise about one person.</span></div>
+      <div class="cheat-item"><b>Two tables</b><span>1998 vs 2022. Most values fall; structured interview moves to first. Teach the disagreement.</span></div>
+      <div class="cheat-item"><b>Composite, not sum</b><span>sum(v) / sqrt(sum of R). Overlapping stages add little.</span></div>
+      <div class="cheat-item"><b>Cheap stages first</b><span>A short test early halves who reaches the two-hour stages.</span></div>
+      <div class="cheat-item"><b>Anti-levers</b><span>A second unstructured round buys hours. A years screen is nearly blind and cuts good people.</span></div>
+      <div class="cheat-item"><b>Fairlight's loop</b><span>Job knowledge, work sample, structured interview, references: 0.73 / 0.57, 41.0 h per hire.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A structured interview is only structured if it is scored on anchors, independently, before anyone talks. Session 5 builds the scorecard for one Fairlight role, sets calibration rules, and names the two biases that unstructured debriefs feed on: halo and similarity.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-a-job-description-that-filters.html">← Prev: A job description that filters before the interview</a> &nbsp;·&nbsp; <a href="05-scorecards-calibration-and-bias.html">Next: Scorecards, calibration and bias →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/hdt-sample.js?v=1"></script>
+<script src="../assets/hdt-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

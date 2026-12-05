@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. The dependency chain behind a data team, the five roles and what each unblocks, and generalist versus specialist first. Make the constructed Fairlight Mutual first-hire decision.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The first hire decides the next five - learn hiring data team with phoebe">
+<meta property="og:description" content="Session 1 of 6. Which hire unblocks the next five, and a first-hire decision you can make on your own team today.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/courses/01-the-first-hire-decides-the-next-five.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The first hire decides the next five - learn hiring data team with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. The dependency chain, five roles, and the first-hire decision.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · The first hire decides the next five - learn hiring data team with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-hiring-data-team-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Hiring &amp; Building a Data Team with Phoebe · Session 1 of 6</div>
+    <h1>The first hire decides <span class="accent">the next five</span></h1>
+    <p class="sub">A data team is a chain: data has to be reachable before it can be modelled, modelled before it can be trusted, trusted before anyone builds a model on it. Hire the top of the chain first and that person spends the year doing the bottom of it, badly and resentfully. Tonight we draw the chain, name the five roles that sit on it, and make the first-hire decision for Fairlight Mutual, a constructed insurer with one analyst, a new head of data and budget for eight hires.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Data and analytics leads, heads of data, business leaders building a team</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · The chain, the roles, the first hire</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Fairlight's first hire</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Two questions run through all six sessions. Which hire unblocks the next five? And how much of your interview loop actually predicts performance? We answer both on one running case, the Constructed Fairlight example: Fairlight Mutual, a mid-size insurer whose only analyst spends 24 of a 40-hour week pulling and cleaning CSV extracts from two systems, whose new head of data, Tom, has budget for 8 hires in 12 months, and whose claims, underwriting and marketing teams each want "their own analyst". Each session adds one section to Fairlight's hiring plan, and session 4 scores the interview loop on a bench that computes in your browser.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-page dependency map of your own data work, a five-role cheat sheet that says what each role unblocks, and Fairlight's first-hire decision written as a memo you can copy: which role, why that one, and which five asks it unblocks.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the dependency chain: what has to exist before what</span>
+      <h2>The chain under every data ask</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Every request a business makes of a data team rests on layers it never sees. A pricing model needs clean history; clean history needs modelled tables; modelled tables need the raw data landed in one place. When a layer is missing, the person on the layer above does not stop. They quietly do the missing layer's job by hand, every week, and their own work arrives late.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five stacked layers, bottom to top: source systems (policy admin, claims, marketing CRM); landed and pipelined data, owned by a data engineer; modelled, tested tables, owned by an analytics engineer; analysis and dashboards, owned by an analyst; models and production machine learning, owned by a data scientist and an ML engineer. At constructed Fairlight the two middle layers are missing, so the analyst reaches down past them to the source systems by hand, spending 24 of 40 hours a week on extracts.">
+        <defs>
+          <filter id="s1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#774746" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1aH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1aL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1aS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s1aA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s1aB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s1aN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s1aH" x="30" y="26">FIVE LAYERS, EACH RESTING ON THE ONE BELOW</text>
+        <text class="s1aS" x="360" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s1aSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="44" width="520" height="44" rx="10" transform="rotate(-0.3 300 66)" fill="#FFFFFF"/>
+          <rect x="40" y="98" width="520" height="44" rx="10" transform="rotate(0.3 300 120)" fill="#FFFFFF"/>
+          <rect x="40" y="152" width="520" height="44" rx="10" transform="rotate(-0.3 300 174)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <rect x="40" y="206" width="520" height="44" rx="10" transform="rotate(0.3 300 228)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <rect x="40" y="260" width="520" height="44" rx="10" transform="rotate(-0.3 300 282)" fill="url(#s1aHc)"/>
+          <rect x="590" y="110" width="250" height="140" rx="12" transform="rotate(0.6 715 180)" fill="#E6C36A"/>
+          <path d="M578 120 C 600 170, 600 230, 572 280" marker-end="url(#s1aAr)"/>
+        </g>
+
+        <text class="s1aA" x="58" y="71">MODELS IN PRODUCTION</text>
+        <text class="s1aS" x="300" y="71">data scientist, ML engineer</text>
+        <text class="s1aA" x="58" y="125">ANALYSIS AND DASHBOARDS</text>
+        <text class="s1aS" x="300" y="125">analyst (Fairlight has one)</text>
+        <text class="s1aA" x="58" y="179">MODELLED, TESTED TABLES</text>
+        <text class="s1aS" x="300" y="179">analytics engineer: missing</text>
+        <text class="s1aA" x="58" y="233">LANDED, PIPELINED DATA</text>
+        <text class="s1aS" x="300" y="233">data engineer: missing</text>
+        <rect x="56" y="270" width="250" height="22" rx="6" fill="#FFFFFF"/>
+        <text class="s1aL" x="66" y="286">policy admin · claims · marketing CRM</text>
+
+        <text class="s1aH" x="610" y="140">What the analyst does</text>
+        <text class="s1aB" x="610" y="164">reaches past two missing</text>
+        <text class="s1aB" x="610" y="182">layers to the sources</text>
+        <text class="s1aB" x="610" y="206">24 of 40 hours a week</text>
+        <text class="s1aB" x="610" y="224">on CSV extracts</text>
+
+        <text class="s1aN" x="30" y="336">Dashed = a layer nobody owns. Somebody still does that work; it is just not visible on any job title.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two missing middle layers do not stop the work; they push it onto the analyst above them, by hand</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What breaks when a layer is missing<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>No landed data:</strong> every analysis starts with an export, a download and a spreadsheet join. The same join is redone each week and drifts a little each time, so two reports on the same question disagree.</p>
+        <p><strong>No modelled tables:</strong> the definition of "an active policy" lives in five people's heads and three SQL files. Dashboards multiply; trust in them falls.</p>
+        <p><strong>No analysis layer:</strong> rarer, but it happens when a team hires engineers first and nobody turns the tables into a decision. Clean data, no answers.</p>
+        <p>The pattern is the same each time: the layer above absorbs the missing layer's work, at a worse ratio of skill to task. That is the cost a first hire is meant to remove.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The chain is a dependency, not a hierarchy<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Lower layers are not less senior; they come first because the others read from them. A strong generalist can cover two adjacent layers for a while, and in a team of one or two that is normal. The chain does not say "hire five specialists in order". It says: find the lowest layer nobody owns, because every layer above it is paying for that gap.</p>
+        <p>Tools matter less here than people expect. A managed ingestion product can shrink the bottom layer, but somebody still has to own it: choose it, watch it, fix it on the morning a source system changes a column. Ownership, not tooling, is what the first hire buys.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A framework that does not start at the top.</strong> The UK Government Digital and Data capability framework, which describes the data roles across government, lists the machine learning engineer role at senior and lead levels only, while the data analyst, analytics engineer and data engineer roles all start at an entry or associate level. Read as a hiring signal: the production end of the chain assumes people and data are already in place beneath it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the five roles: what each owns and what it unblocks</span>
+      <h2>Five roles, five things they unblock</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Job titles in data are loose: two companies' "data scientist" can be a dashboard builder and a research statistician. So read every role as the layer it owns and the work it frees up for others. That reading is what a hiring plan needs, and it is how the published frameworks describe the roles too.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five role cards in a row, each with what it owns and what it unblocks. Data engineer owns landed, pipelined data and unblocks everyone who would otherwise export by hand. Analytics engineer owns modelled, tested tables and unblocks trusted, reusable definitions. Analyst owns questions turned into answers and unblocks decisions. Data scientist owns statistical models and experiments and unblocks prediction. ML engineer owns models running in products and unblocks scale. Arrows show each card needing the one to its left. The data engineer card is highlighted as the one that unblocks the most at Fairlight.">
+        <defs>
+          <filter id="s1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1bH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1bL { font: 600 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s1bS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s1bA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s1bK { font: 700 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s1bN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s1bH" x="30" y="26">READ A ROLE AS THE LAYER IT OWNS</text>
+
+        <g filter="url(#s1bSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="50" width="150" height="220" rx="12" transform="rotate(-0.8 105 160)" fill="#E6C36A"/>
+          <rect x="200" y="50" width="150" height="220" rx="12" transform="rotate(0.6 275 160)" fill="#F8EEED"/>
+          <rect x="370" y="50" width="150" height="220" rx="12" transform="rotate(-0.5 445 160)" fill="#FFFFFF"/>
+          <rect x="540" y="50" width="150" height="220" rx="12" transform="rotate(0.5 615 160)" fill="#FFFFFF"/>
+          <rect x="710" y="50" width="150" height="220" rx="12" transform="rotate(-0.6 785 160)" fill="#FFFFFF"/>
+          <path d="M182 160 L194 160" marker-end="url(#s1bAr)"/>
+          <path d="M352 160 L364 160" marker-end="url(#s1bAr)"/>
+          <path d="M522 160 L534 160" marker-end="url(#s1bAr)"/>
+          <path d="M692 160 L704 160" marker-end="url(#s1bAr)"/>
+        </g>
+
+        <text class="s1bH" x="44" y="78">Data engineer</text>
+        <text class="s1bK" x="44" y="102">OWNS</text>
+        <text class="s1bL" x="44" y="120">landed, pipelined</text>
+        <text class="s1bL" x="44" y="136">data</text>
+        <text class="s1bK" x="44" y="168">UNBLOCKS</text>
+        <text class="s1bL" x="44" y="186">everyone who</text>
+        <text class="s1bL" x="44" y="202">exports by hand</text>
+
+        <text class="s1bH" x="214" y="78">Analytics engineer</text>
+        <text class="s1bA" x="214" y="102">OWNS</text>
+        <text class="s1bL" x="214" y="120">modelled, tested</text>
+        <text class="s1bL" x="214" y="136">tables</text>
+        <text class="s1bA" x="214" y="168">UNBLOCKS</text>
+        <text class="s1bL" x="214" y="186">one definition</text>
+        <text class="s1bL" x="214" y="202">used by all</text>
+
+        <text class="s1bH" x="384" y="78">Analyst</text>
+        <text class="s1bA" x="384" y="102">OWNS</text>
+        <text class="s1bL" x="384" y="120">questions turned</text>
+        <text class="s1bL" x="384" y="136">into answers</text>
+        <text class="s1bA" x="384" y="168">UNBLOCKS</text>
+        <text class="s1bL" x="384" y="186">decisions</text>
+
+        <text class="s1bH" x="554" y="78">Data scientist</text>
+        <text class="s1bA" x="554" y="102">OWNS</text>
+        <text class="s1bL" x="554" y="120">models and</text>
+        <text class="s1bL" x="554" y="136">experiments</text>
+        <text class="s1bA" x="554" y="168">UNBLOCKS</text>
+        <text class="s1bL" x="554" y="186">prediction</text>
+
+        <text class="s1bH" x="724" y="78">ML engineer</text>
+        <text class="s1bA" x="724" y="102">OWNS</text>
+        <text class="s1bL" x="724" y="120">models running</text>
+        <text class="s1bL" x="724" y="136">in products</text>
+        <text class="s1bA" x="724" y="168">UNBLOCKS</text>
+        <text class="s1bL" x="724" y="186">scale</text>
+
+        <text class="s1bK" x="44" y="250">needs: sources</text>
+        <text class="s1bS" x="214" y="250">needs: landed data</text>
+        <text class="s1bS" x="384" y="250">needs: trusted tables</text>
+        <text class="s1bS" x="554" y="250">needs: clean history</text>
+        <text class="s1bS" x="724" y="250">needs: a model</text>
+
+        <text class="s1bN" x="30" y="304">Each card reads from the one on its left. Gold = the role that unblocks most of Fairlight's open asks.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - each role unblocks the role to its right, which is why the leftmost missing role is usually the first hire</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The five roles in the frameworks' own words<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The UK Government Digital and Data capability framework is one of the few public role frameworks that covers all five, and its one-line definitions are a good neutral starting point:</p>
+        <table class="clean">
+          <tr><th>Role</th><th>Framework definition (quoted)</th><th>Unblocks</th></tr>
+          <tr><td>Data engineer</td><td>"develops and constructs data products and services, and integrates them into systems and business processes"</td><td>the end of hand exports</td></tr>
+          <tr><td>Analytics engineer</td><td>"transforms data relevant to the organisation into structures that enable analysis and decision-making"</td><td>shared, tested definitions</td></tr>
+          <tr><td>Data analyst</td><td>"collects, manages, explores and shares data to support organisational objectives and deliver business impact"</td><td>decisions</td></tr>
+          <tr><td>Data scientist</td><td>"a broad and fast-moving field spanning maths, statistics, software engineering and communications"</td><td>prediction, experiments</td></tr>
+          <tr><td>ML engineer</td><td>"develops, assures and maintains machine learning models" so they can be used in products and services</td><td>models at scale</td></tr>
+        </table>
+        <p>Notice that the data scientist line describes a field, not a job. That is honest: it is the title with the widest spread of meanings, which is exactly why session 3 writes job descriptions around outcomes rather than titles.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where the analytics engineer came from, and why the lines blur<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>dbt Labs, whose tool did much to popularise the title, describes analytics engineers as people who "provide clean data sets to end users" and who "spend their time transforming, testing, deploying, and documenting data". The role, in their words, "bridges the gap between data engineering and analysis", and they add plainly that "the lines between these roles are blurry".</p>
+        <p>For hiring, blur is useful information. It means the boundary between two adjacent roles is a choice you make for your team, and you should write it down before you advertise. A data engineer who also models tables and an analytics engineer who also lands data are both real hires; the job description has to say which one you mean. The craft of each role is taught elsewhere: <a href="https://phoebefu6.github.io/learn-analytics-engineering-with-phoebe/">Learn Analytics Engineering</a> and <a href="https://phoebefu6.github.io/learn-data-engineering-with-phoebe/">Learn Data Engineering</a>. Here the roles are only hiring content.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Same title, different job.</strong> The UK framework splits data science into six levels from trainee to head, and lists the ML engineer only at senior and lead. One public framework, two very different shapes of career, and both are called "data" roles. When a candidate's last title was "data scientist", ask which layer they actually owned.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers generalist versus specialist first, and the second question</span>
+      <h2>Generalist first, or the missing specialist?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">With one or two people, the first hire is rarely a pure specialist. The useful question is narrower: which missing layer costs the most today, and should the hire own only that layer or that layer plus the one above it? A short decision path answers it for most teams.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A decision path. First question: is the data you need landed in one place you can query? If no, hire a data engineer, ideally one who can also model the first tables. If yes, second question: do people agree on the core definitions and trust the tables? If no, hire an analytics engineer. If yes, third question: is the backlog questions, or prediction? Questions: hire an analyst. Prediction with clean history: hire a data scientist. Constructed Fairlight answers no at the first question.">
+        <defs>
+          <filter id="s1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1cH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1cL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1cS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s1cA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s1cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .s1cN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s1cH" x="30" y="26">THE LOWEST MISSING LAYER, AS THREE QUESTIONS</text>
+
+        <g filter="url(#s1cSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="50" width="250" height="60" rx="10" transform="rotate(-0.6 165 80)" fill="#FFFFFF"/>
+          <rect x="40" y="160" width="250" height="60" rx="10" transform="rotate(0.5 165 190)" fill="#FFFFFF"/>
+          <rect x="40" y="270" width="250" height="56" rx="10" transform="rotate(-0.4 165 298)" fill="#FFFFFF"/>
+          <rect x="560" y="50" width="280" height="60" rx="10" transform="rotate(0.5 700 80)" fill="#4E2B2B"/>
+          <rect x="560" y="160" width="280" height="60" rx="10" transform="rotate(-0.5 700 190)" fill="#F8EEED"/>
+          <rect x="400" y="270" width="200" height="56" rx="10" transform="rotate(0.4 500 298)" fill="#F8EEED"/>
+          <rect x="640" y="270" width="200" height="56" rx="10" transform="rotate(-0.4 740 298)" fill="#F8EEED"/>
+          <path d="M292 80 L552 80" marker-end="url(#s1cAr)"/>
+          <path d="M165 112 L165 154" marker-end="url(#s1cAr)"/>
+          <path d="M292 190 L552 190" marker-end="url(#s1cAr)"/>
+          <path d="M165 222 L165 264" marker-end="url(#s1cAr)"/>
+          <path d="M292 292 L392 292" marker-end="url(#s1cAr)"/>
+          <path d="M600 316 L632 316" marker-end="url(#s1cAr)"/>
+        </g>
+
+        <text class="s1cL" x="56" y="76">Is the data landed in one</text>
+        <text class="s1cL" x="56" y="94">place you can query?</text>
+        <text class="s1cL" x="56" y="186">Do people trust the tables</text>
+        <text class="s1cL" x="56" y="204">and agree on definitions?</text>
+        <text class="s1cL" x="56" y="294">Backlog: questions or</text>
+        <text class="s1cL" x="56" y="312">prediction?</text>
+
+        <text class="s1cA" x="410" y="72">no</text>
+        <text class="s1cA" x="175" y="138">yes</text>
+        <text class="s1cA" x="410" y="182">no</text>
+        <text class="s1cA" x="175" y="248">yes</text>
+        <text class="s1cA" x="310" y="284">questions</text>
+
+        <text class="s1cW" x="576" y="76">Data engineer, ideally one</text>
+        <text class="s1cW" x="576" y="94">who can model the first tables</text>
+        <text class="s1cL" x="576" y="186">Analytics engineer</text>
+        <text class="s1cS" x="576" y="204">one definition of each thing</text>
+        <text class="s1cL" x="416" y="294">Analyst</text>
+        <text class="s1cS" x="416" y="312">closest to the ask</text>
+        <text class="s1cL" x="656" y="294">Data scientist</text>
+        <text class="s1cS" x="656" y="312">only with clean history</text>
+
+        <text class="s1cS" x="400" y="132">Constructed Fairlight answers no here: two systems, CSV exports, no warehouse.</text>
+        <text class="s1cN" x="30" y="350">A rule of thumb, not a published standard. Read it as: fix the lowest gap first.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the path stops at the first layer that is missing, and for Fairlight that is the very first question</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The case for a generalist first hire<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A first hire has to make progress on whatever is broken this month, and in a small team that changes. Erik Bernhardsson's short story about building a data team at a mid-stage startup describes a profile "for a generalist data role, that emphasizes core software skills" but "with a generalist attitude and a deep empathy for business needs". That is one experienced practitioner's opinion, written as a story, not a study, and it is worth reading as such.</p>
+        <p>The honest trade: a generalist covers two layers with less depth than a specialist brings to either, and leaves room for the specialist you hire next. A specialist covers one layer superbly and leaves the adjacent one to someone else. With eight hires coming, Fairlight can afford one generalist now and specialists later.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When the specialist first is right<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Three situations favour a specialist first. A hard external deadline on one layer (a regulator wants a reproducible quarterly return, so the pipeline has to be audit-grade). A layer so complex that a generalist will build something the specialist must later rebuild. Or an existing team that already covers the adjacent layers, so the gap really is one layer wide.</p>
+        <p>What this decision does not settle: whether to build a team at all versus buying a service or reskilling people you already have is an executive question, taught in <a href="https://phoebefu6.github.io/learn-leadership-ai-with-phoebe/">Learn Leadership for AI</a>. How the headcount fits a project budget belongs to <a href="https://phoebefu6.github.io/learn-data-pmo-with-phoebe/">Learn Data PMO</a>. Here we take the eight hires as given and choose their order.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The second question: does your loop predict anything?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Choosing the right role is half of a hire. The other half is picking the right person, and the default tool for that, an hour's unstructured conversation, is one of the weakest predictors studied. On the session 4 bench, an unstructured chat alone scores a composite validity of 0.19 on the Sackett, Zhang, Berry and Lievens (2022) table and 0.38 on the older Schmidt and Hunter (1998) table; a structured interview alone scores 0.42 and 0.51. Two tables, one disagreement about how much to correct old studies, and the same ordering on both. Session 4 lets you build the loop and watch the numbers move.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A practitioner's version of the chain.</strong> In Bernhardsson's story the first data hires are generalists, and the warehouse is set up by the one who "turns out to have a bit more experience with infrastructure". In other words, the bottom layer got built because somebody on the team could build it, not because it was planned. A hiring plan makes that deliberate.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Fairlight's first-hire decision</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You will make Fairlight's first-hire decision from the facts below, then run the same five steps on your own team. Every Fairlight number is part of the Constructed Fairlight example; yours will differ. No account or tool is needed: a notes file or a sheet of paper is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fairlight's five open asks mapped to the lowest layer each one needs. Claims weekly dashboard needs landed data. Underwriting loss ratio by segment needs landed data and modelled tables. Marketing campaign results needs landed data. The CFO's pricing model needs landed data, modelled tables and clean history. Quarterly regulator returns need landed data. All five asks touch the landed-data layer, which nobody owns, so a data engineer unblocks five of five; an analytics engineer unblocks two of five only once data is landed; a second analyst unblocks none without new data; a data scientist unblocks one, the pricing model, and only after the rest.">
+        <defs>
+          <filter id="s1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s1dH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s1dL { font: 600 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s1dS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s1dA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s1dV { font: 800 16px Inter, sans-serif; fill: #4E2B2B; }
+          .s1dN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s1dH" x="30" y="26">FIVE ASKS, AND THE LOWEST LAYER EACH NEEDS</text>
+        <text class="s1dS" x="370" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s1dSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="820" height="200" rx="10" transform="rotate(-0.2 440 144)" fill="#FFFFFF"/>
+          <path d="M30 76 L850 76"/>
+          <path d="M290 44 L290 244"/>
+          <rect x="300" y="84" width="130" height="152" rx="8" fill="#E6C36A" stroke="none"/>
+        </g>
+
+        <text class="s1dA" x="44" y="66">OPEN ASK</text>
+        <text class="s1dA" x="310" y="66">LANDED DATA</text>
+        <text class="s1dA" x="450" y="66">MODELLED TABLES</text>
+        <text class="s1dA" x="610" y="66">CLEAN HISTORY</text>
+        <text class="s1dA" x="760" y="66">ANALYSIS</text>
+
+        <text class="s1dL" x="44" y="102">1 · Claims weekly dashboard</text>
+        <text class="s1dL" x="44" y="132">2 · Underwriting loss ratio</text>
+        <text class="s1dL" x="44" y="162">3 · Marketing campaign results</text>
+        <text class="s1dL" x="44" y="192">4 · CFO pricing model</text>
+        <text class="s1dL" x="44" y="222">5 · Quarterly regulator returns</text>
+
+        <text class="s1dL" x="310" y="102">needed</text>
+        <text class="s1dL" x="310" y="132">needed</text>
+        <text class="s1dL" x="310" y="162">needed</text>
+        <text class="s1dL" x="310" y="192">needed</text>
+        <text class="s1dL" x="310" y="222">needed</text>
+
+        <text class="s1dS" x="450" y="102">helps</text>
+        <text class="s1dL" x="450" y="132">needed</text>
+        <text class="s1dS" x="450" y="162">helps</text>
+        <text class="s1dL" x="450" y="192">needed</text>
+        <text class="s1dS" x="450" y="222">helps</text>
+
+        <text class="s1dS" x="610" y="102">no</text>
+        <text class="s1dS" x="610" y="132">no</text>
+        <text class="s1dS" x="610" y="162">no</text>
+        <text class="s1dL" x="610" y="192">needed</text>
+        <text class="s1dS" x="610" y="222">no</text>
+
+        <text class="s1dS" x="760" y="102">analyst</text>
+        <text class="s1dS" x="760" y="132">analyst</text>
+        <text class="s1dS" x="760" y="162">analyst</text>
+        <text class="s1dS" x="760" y="192">data scientist</text>
+        <text class="s1dS" x="760" y="222">analyst</text>
+
+        <text class="s1dV" x="44" y="278">5 of 5</text>
+        <text class="s1dS" x="108" y="278">asks need landed data first; nobody owns that layer today</text>
+        <text class="s1dN" x="30" y="312">The gold column is the bottleneck. Hiring for any column to its right leaves all five asks waiting on it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every one of Fairlight's five asks waits on the same unowned layer, so the first hire is whoever owns it</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>List the open asks.</strong> Write every request the business has made of data in the last quarter, in its own words. Fairlight's five are given. For your team, pull them from your inbox, your backlog and the last three meetings where someone said "can we get a number on...".</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · Fairlight's open asks (Constructed Fairlight example)</span>1  Claims weekly dashboard          (claims team)
+2  Underwriting loss ratio by segment (underwriting)
+3  Marketing campaign results         (marketing)
+4  Pricing model                      (CFO, this year)
+5  Quarterly regulator returns        (finance, recurring)</div>
+      </div>
+      <div class="step">
+        <p><strong>Map each ask to the layers it needs.</strong> For each ask, mark which of the five layers it depends on: landed data, modelled tables, clean history, analysis, a model in production. Be strict: if the ask needs the same number every week, it needs landed data, not an export.</p>
+      </div>
+      <div class="step">
+        <p><strong>Find the lowest layer nobody owns.</strong> Look down each column. The lowest column that every, or nearly every, ask needs and that has no owner is your bottleneck. At Fairlight it is landed data: 5 of 5 asks need it, and today the analyst covers it by hand for 24 hours a week.</p>
+      </div>
+      <div class="step">
+        <p><strong>Score four candidate first hires.</strong> For each role, count how many of the five asks it unblocks on its own, starting from today's state. Unblocking means the ask can now be done repeatably, not once.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · asks unblocked by each first hire, from today's state</span>Data engineer (can model first tables)   5 of 5  (lands both systems; analyst stops exporting)
+Analytics engineer                        0 of 5  (nothing landed to model yet)
+Second analyst                            0 of 5  (two people exporting instead of one)
+Data scientist                            0 of 5  (pricing needs landed, clean history)</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the decision memo.</strong> Three lines: the role, the reason in terms of the chain, and what the hire unblocks. Keep it; session 2 builds the team shape around it, and session 6 turns it into the first row of the eight-hire plan.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · Fairlight's hiring plan, section 1</span>Fairlight hiring plan, section 1: the first hire    (session 1)
+Role:     data engineer who can also build the first modelled tables
+Why:      5 of 5 open asks need landed data; nobody owns that layer;
+          the analyst spends 24 of 40 hours on CSV extracts
+Unblocks: all five asks, and frees about 24 analyst hours a week
+Next:     analytics engineer once two systems are landed</div>
+      </div>
+    </div>
+
+    <div class="scorecard" data-title="Your first-hire check: five rows" data-foot="Score your own team. A row at 0 is a decision you are about to make by accident.">
+      <div class="sc-row"><div class="sc-q">Open asks are written down in the business's words
+        <em>Not a wish list of tools; the actual requests from the last quarter.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Each ask is mapped to the layers it needs
+        <em>Landed data, modelled tables, clean history, analysis, production models.</em></div></div>
+      <div class="sc-row"><div class="sc-q">The lowest unowned layer is named
+        <em>And who is covering it by hand today, for how many hours.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Candidate roles are scored on what they unblock
+        <em>Counted from today's state, not from the team you will have in a year.</em></div></div>
+      <div class="sc-row"><div class="sc-q">The decision is a three-line memo
+        <em>Role, reason in terms of the chain, what it unblocks. Shareable with finance.</em></div></div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Hire for the gap, describe the boundary.</strong> "Data engineer who can also build the first modelled tables" is a different hire from "data engineer". Write the boundary into the plan now; session 3 turns it into a job description that filters before the interview.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Run the five steps on your own team.</strong> List your open asks, map them to layers, find the lowest unowned layer and score four candidate first hires.</li>
+      <li><strong>Measure the hand work.</strong> Ask the person covering your bottleneck layer how many hours last week went on exports, joins or fixes they would not need if that layer had an owner.</li>
+      <li><strong>Read one framework.</strong> Open the UK Government Digital and Data role page for the role you chose and note one skill it lists that you had not written down.</li>
+      <li><strong>Notice who wants their own analyst.</strong> Write down which teams have asked for "their own" data person. Session 2 starts from that list.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Fairlight's analyst spends 24 of 40 hours a week on CSV extracts. What does that tell you?</p>
+      <button class="qopt" type="button">A · The analyst is slow and should be replaced</button>
+      <button class="qopt" type="button">B · A lower layer, landed data, has no owner, so the analyst is doing that layer's work by hand</button>
+      <button class="qopt" type="button">C · The business is asking too many questions</button>
+      <button class="qopt" type="button">D · Fairlight needs a data scientist to automate the analysis</button>
+      <p class="qwhy">A missing layer does not stop the work; it pushes it onto the layer above. The fix is an owner for the bottom layer, not a faster analyst.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Which first hire unblocks the most of Fairlight's five open asks, from today's state?</p>
+      <button class="qopt" type="button">A · A data scientist, because the CFO wants a pricing model</button>
+      <button class="qopt" type="button">B · A second analyst, one for claims and one for underwriting</button>
+      <button class="qopt" type="button">C · An analytics engineer, because definitions are inconsistent</button>
+      <button class="qopt" type="button">D · A data engineer who can also build the first modelled tables</button>
+      <p class="qwhy">All five asks need landed data and nobody owns that layer. The other three hires unblock 0 of 5 until it exists.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · On the session 4 bench, an unstructured chat alone scores 0.19 on the 2022 table and a structured interview alone 0.42. What is the fair reading?</p>
+      <button class="qopt" type="button">A · On average across many studies, the structured interview predicts job performance better; it says nothing certain about one candidate</button>
+      <button class="qopt" type="button">B · A structured interview guarantees a good hire</button>
+      <button class="qopt" type="button">C · Unstructured chats never predict anything, so skip interviews</button>
+      <button class="qopt" type="button">D · The 1998 table is wrong and should be ignored</button>
+      <p class="qwhy">Validities are population-level averages from meta-analyses. The two tables disagree on size, not on the ordering, and session 4 teaches that disagreement rather than picking a side.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Five role definitions and their levels</span><span class="note">UK Government Digital and Data capability framework, role pages, read 2026-12-05</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">What an analytics engineer does</span><span class="note">dbt Labs, "What is analytics engineering?", read 2026-12-05</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Generalist first data hires</span><span class="note">Bernhardsson (2021), "Building a data team at a mid-stage startup: a short story", read 2026-12-05; a practitioner's opinion</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Unstructured vs structured interview validity</span><span class="note">Schmidt and Hunter (1998), Psychological Bulletin 124(2), Table 1; Sackett, Zhang, Berry and Lievens (2022), Journal of Applied Psychology 107(11), Table 3</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The five-layer chain and the three-question path</span><span class="note">A working frame for these sessions, not a published standard</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fairlight's asks and hours</span><span class="note">Constructed example; bench numbers computed by the session 4 interview loop lab</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page carries a tier: read at source, reported through a named secondary source, or constructed for Fairlight.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The chain</b><span>Sources, landed data, modelled tables, analysis, models in production. Each reads from the one below.</span></div>
+      <div class="cheat-item"><b>Missing layers move work</b><span>The person above does the missing layer by hand. Count their hours.</span></div>
+      <div class="cheat-item"><b>Read roles as layers</b><span>What the role owns and what it unblocks, not the title on the last CV.</span></div>
+      <div class="cheat-item"><b>Lowest gap first</b><span>Three questions: landed? trusted? questions or prediction? Stop at the first no.</span></div>
+      <div class="cheat-item"><b>Generalist or specialist</b><span>Small team: a generalist who covers the gap plus one layer up. Specialist when one layer is hard or deadlined.</span></div>
+      <div class="cheat-item"><b>Three-line memo</b><span>Role, reason in terms of the chain, what it unblocks.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Claims, underwriting and marketing each want "their own analyst". Session 2 sets out the three team shapes, central, embedded and hub-and-spoke, where the reporting lines sit, and the honest part: practitioners disagree about which shape wins, and none of them has a study to settle it.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-central-embedded-or-hub-and-spoke.html">Next: Team shape: central, embedded or hub-and-spoke →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on building a data team from one or two people: which role to hire first, the team shape, a job description that filters, and an interview loop that predicts the job, scored on a loop lab built on published validity research. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Hiring &amp; Building a Data Team with Phoebe">
+<meta property="og:description" content="Which role to hire first, the team shape, and an interview loop that predicts the job; scored on a loop lab built on published validity research.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Hiring &amp; Building a Data Team with Phoebe">
+<meta name="twitter:description" content="The first hires decide the team for years. Score your interview loop on two published validity tables, in your browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Hiring &amp; Building a Data Team with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--amber); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Leadership</div>
+    <h1>Learn <span class="accent">Hiring &amp; Building a Data Team</span> with Phoebe</h1>
+    <p class="sub">The first hires decide the team for years, and most interview loops measure confidence, not the job. Six sessions around two questions: which hire unblocks the next five, and how much of your interview loop actually predicts performance? One running case, Fairlight Mutual, a constructed insurer with one analyst and budget for eight hires, and a loop lab that scores any interview loop on two published validity tables, live in your browser.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="2">2</b><span>published validity tables, side by side</span></div>
+      <div class="stat"><b data-count="10">10</b><span>loop stages on the bench</span></div>
+      <div class="stat"><b data-count="8">8</b><span>hires in Fairlight's plan</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🎯 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from the first hire to an eight-hire plan, with the loop scored</span></h2>
+      <p class="plede">The running case is <strong>Fairlight Mutual</strong>, a constructed mid-size insurer. Its only analyst spends 24 of 40 hours a week on CSV extracts, its new head of data has budget for 8 hires in 12 months, and three business teams each want their own analyst. Each session adds one section to Fairlight's hiring plan, and the bench scores its interview loop.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-the-first-hire-decides-the-next-five.html" style="--diff:#34D399">
+        <span class="cicon">🧱</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>The first hire decides the next five</h3>
+        <p>The dependency chain under every data ask, the five roles and what each unblocks, and generalist versus specialist first. Build-along: Fairlight's first-hire decision memo.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-central-embedded-or-hub-and-spoke.html" style="--diff:#34D399">
+        <span class="cicon">🕸️</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>Team shape: central, embedded or hub-and-spoke</h3>
+        <p>Three shapes, where the reporting lines sit, and the honest part: practitioners disagree about which shape wins. Build-along: Fairlight's shape for year one.</p>
+        <span class="meta"><span class="pill">no shape wins in general</span></span>
+      </a>
+      <a class="course-card" href="courses/03-a-job-description-that-filters.html" style="--diff:#FBBF24">
+        <span class="cicon">📝</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>A job description that filters before the interview</h3>
+        <p>Outcomes instead of tool lists, must against nice-to-have, level signals, and wording that does not narrow the pool by accident. Build-along: rewrite one Fairlight job description.</p>
+        <span class="meta"><span class="pill">outcomes, not tools</span></span>
+      </a>
+      <a class="course-card" href="courses/04-the-interview-loop-lab.html" style="--diff:#FB923C">
+        <span class="cicon">🧪</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>The bench: interview loop lab</h3>
+        <p>Build a loop from studied stages and score it live: composite validity on Schmidt and Hunter 1998 and Sackett et al. 2022, interviewer hours per hire, a modelled bad-hire rate. Then break it on purpose.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-scorecards-calibration-and-bias.html" style="--diff:#FB923C">
+        <span class="cicon">⚖️</span>
+        <span class="cnum">Session 5 · stretch</span>
+        <h3>Scorecards, calibration and bias</h3>
+        <p>What makes an interview structured, anchored rating scales, scoring before the debrief, calibration, and the halo and similarity effects that unstructured debriefs feed. Build-along: a scorecard for one Fairlight role.</p>
+        <span class="meta"><span class="pill">score before you talk</span></span>
+      </a>
+      <a class="course-card" href="courses/06-the-offer-the-close-and-the-first-90-days.html" style="--diff:#F87171">
+        <span class="cicon">🤝</span>
+        <span class="cnum">Session 6 · capstone</span>
+        <h3>The offer, the close and the first 90 days</h3>
+        <p>Offer components, references, the close and a 90-day outline. Capstone: Fairlight's eight-hire plan with the loop scored on the bench.</p>
+        <span class="meta"><span class="pill amber">🔒 the hiring plan</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>stretch and bench</span>
+      <span><i style="background:#F87171"></i>capstone</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can choose a first hire from the dependency chain, pick and defend a team shape, write a job description that filters, score an interview loop on two validity tables, build an anchored scorecard and plan eight hires end to end. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>How do I prepare for, and do well in, a data interview as a candidate?</td><td><a href="https://phoebefu6.github.io/learn-interview-prep-with-phoebe/">Interview Prep ↗</a></td></tr>
+        <tr><td>How do I set levels, run reviews and design onboarding as a system?</td><td><a href="https://phoebefu6.github.io/learn-performance-management-with-phoebe/">Performance Management ↗</a></td></tr>
+        <tr><td>How should HR use AI across sourcing, screening and offers for any role?</td><td><a href="https://phoebefu6.github.io/learn-ai-hr-with-phoebe/">AI + HR ↗</a></td></tr>
+        <tr><td>Should we build, buy or reskill for AI, and how do spans and layers change?</td><td><a href="https://phoebefu6.github.io/learn-leadership-ai-with-phoebe/">Leadership for AI ↗</a></td></tr>
+        <tr><td><strong>I am building a data team from one or two people and need to choose who to hire, in what order, and how to pick them.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>No account or tool needed.</strong> Every build-along runs in the page or on the bench. Employment law differs by country: where a decision touches it, the sessions say get local HR or legal advice.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three doors into the same idea: hire for the lowest gap, and pick people with methods that have been shown to predict the job.</p>
+      <div class="path"><b>🧭 I am about to make my first hires</b>
+        <a class="pstep" href="courses/01-the-first-hire-decides-the-next-five.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-central-embedded-or-hub-and-spoke.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-a-job-description-that-filters.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-the-offer-the-close-and-the-first-90-days.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">first hire, shape, job description, then the plan</span>
+      </div>
+      <div class="path"><b>🎯 My loop keeps hiring the wrong people</b>
+        <a class="pstep" href="courses/04-the-interview-loop-lab.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-scorecards-calibration-and-bias.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-a-job-description-that-filters.html">3</a>
+        <span style="font-size:.82rem;color:var(--muted)">score the loop, structure the interviews, filter earlier</span>
+      </div>
+      <div class="path"><b>🏢 I lead the business, not the data team</b>
+        <a class="pstep" href="courses/01-the-first-hire-decides-the-next-five.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-central-embedded-or-hub-and-spoke.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-interview-loop-lab.html">4</a>
+        <span style="font-size:.82rem;color:var(--muted)">what to fund first, where the team sits, what good selection costs</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">The validities are cited constants read at their tables; what had to be assumed is labelled on the widget; the running case is constructed and labelled; contested research is taught as a disagreement.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>Stage validities on the bench</td><td><strong>Cited constants</strong> from Schmidt and Hunter (1998) Table 1 and Sackett, Zhang, Berry and Lievens (2022) Table 3, read at source</td></tr>
+      <tr><td>Composite validity, hours per hire, modelled bad-hire rate</td><td><strong>Really computed</strong> in your browser; a Python twin prints identical numbers on every ladder rung</td></tr>
+      <tr><td>Correlations between most stages, take-home validity, 2022 reference-check value</td><td><strong>Assumed</strong> and labelled where they appear: the updated matrix is not published, take-homes have no meta-analysis, references were excluded in 2022</td></tr>
+      <tr><td>Fairlight Mutual, its people, asks, hours and pass rates</td><td><strong>Constructed</strong> for teaching and labelled on every page</td></tr>
+      <tr><td>"Cognitive ability is the best single predictor" and "one team shape is best"</td><td><strong>Contested:</strong> the two validity tables disagree, and practitioners disagree on team shape; both disagreements are taught, not settled</td></tr>
+    </table>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole hiring plan at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-performance-management-with-phoebe/">Performance Management ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-interview-prep-with-phoebe/">Interview Prep ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-leadership-ai-with-phoebe/">Leadership for AI ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+ "title": "Hiring & Building\na Data Team",
+ "centerColor": "#4E2B2B",
+ "sessions": [
+  {
+   "label": "The first hire\ndecides the next five",
+   "href": "courses/01-the-first-hire-decides-the-next-five.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "The dependency chain",
+     "href": "courses/01-the-first-hire-decides-the-next-five.html"
+    },
+    {
+     "label": "Five roles, five unblocks",
+     "href": "courses/01-the-first-hire-decides-the-next-five.html"
+    },
+    {
+     "label": "Generalist or specialist",
+     "href": "courses/01-the-first-hire-decides-the-next-five.html"
+    }
+   ]
+  },
+  {
+   "label": "Central, embedded\nor hub-and-spoke",
+   "href": "courses/02-central-embedded-or-hub-and-spoke.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Three team shapes",
+     "href": "courses/02-central-embedded-or-hub-and-spoke.html"
+    },
+    {
+     "label": "Where reporting sits",
+     "href": "courses/02-central-embedded-or-hub-and-spoke.html"
+    },
+    {
+     "label": "No shape wins",
+     "href": "courses/02-central-embedded-or-hub-and-spoke.html"
+    }
+   ]
+  },
+  {
+   "label": "A job description\nthat filters",
+   "href": "courses/03-a-job-description-that-filters.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "Outcomes, not tools",
+     "href": "courses/03-a-job-description-that-filters.html"
+    },
+    {
+     "label": "Must vs nice-to-have",
+     "href": "courses/03-a-job-description-that-filters.html"
+    },
+    {
+     "label": "Wording and levels",
+     "href": "courses/03-a-job-description-that-filters.html"
+    }
+   ]
+  },
+  {
+   "label": "The interview\nloop lab",
+   "href": "courses/04-the-interview-loop-lab.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Two validity tables",
+     "href": "courses/04-the-interview-loop-lab.html"
+    },
+    {
+     "label": "Composite validity",
+     "href": "courses/04-the-interview-loop-lab.html"
+    },
+    {
+     "label": "Hours and bad hires",
+     "href": "courses/04-the-interview-loop-lab.html"
+    }
+   ]
+  },
+  {
+   "label": "Scorecards,\ncalibration, bias",
+   "href": "courses/05-scorecards-calibration-and-bias.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "15 parts of structure",
+     "href": "courses/05-scorecards-calibration-and-bias.html"
+    },
+    {
+     "label": "Anchored rating scales",
+     "href": "courses/05-scorecards-calibration-and-bias.html"
+    },
+    {
+     "label": "Score before debrief",
+     "href": "courses/05-scorecards-calibration-and-bias.html"
+    }
+   ]
+  },
+  {
+   "label": "Offer, close,\nfirst 90 days",
+   "href": "courses/06-the-offer-the-close-and-the-first-90-days.html",
+   "color": "#F87171",
+   "concepts": [
+    {
+     "label": "Offer components",
+     "href": "courses/06-the-offer-the-close-and-the-first-90-days.html"
+    },
+    {
+     "label": "References and close",
+     "href": "courses/06-the-offer-the-close-and-the-first-90-days.html"
+    },
+    {
+     "label": "The 8-hire plan",
+     "href": "courses/06-the-offer-the-close-and-the-first-90-days.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

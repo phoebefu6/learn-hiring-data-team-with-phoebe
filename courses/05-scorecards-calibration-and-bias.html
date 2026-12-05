@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. The 15 components of a structured interview, anchored rating scales, scoring before the debrief, calibration, and halo and similarity. Build a scorecard for the constructed Fairlight Mutual data engineer.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Scorecards, calibration and bias - learn hiring data team with phoebe">
+<meta property="og:description" content="Session 5 of 6. What makes an interview structured, what an anchor changes in a rating, and why scores are submitted before anyone talks.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/courses/05-scorecards-calibration-and-bias.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scorecards, calibration and bias - learn hiring data team with phoebe">
+<meta name="twitter:description" content="Session 5 of 6. Structure, anchors, independent scoring and calibration.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 5 · Scorecards, calibration and bias - learn hiring data team with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-hiring-data-team-with-phoebe</a> / Session 5 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Hiring &amp; Building a Data Team with Phoebe · Session 5 of 6</div>
+    <h1>Scorecards, calibration <span class="accent">and bias</span></h1>
+    <p class="sub">Calling an interview "structured" does not make it structured. Two interviewers can ask the same questions and still score the same answer a 2 and a 4, and then the most senior voice in the debrief settles it. Tonight we take the research definition of structure apart into its fifteen components, write the anchors that make two people read an answer the same way, set the order in which scores and opinions meet, and build a one-page scorecard for Fairlight's data engineer.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Stretch</span>
+      <span class="chip audience">Data and analytics leads, heads of data, business leaders building a team</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Structure, anchors, the debrief</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: one scorecard</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 4 put a structured interview into Fairlight's loop and the bench scored it 0.51 on the 1998 table and 0.42 on the 2022 table, against 0.38 and 0.19 for an unstructured chat. Those numbers belong to interviews that were actually structured in the studies behind them. If Tom's interviewers ask whatever comes to mind, score on gut feel and then agree with whoever speaks first, Fairlight has paid for the structured row and is getting the unstructured one. Tonight closes that gap, on the Constructed Fairlight example: one role, the data engineer from session 1, and one scorecard.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A checklist of the fifteen components of interview structure with the ones your loop will use marked, a written set of anchors for one competency, a one-page scorecard for Fairlight's data engineer with four competencies and eight questions, and section 5 of Fairlight's hiring plan: the scoring rules and a calibration routine you can copy.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers what makes an interview structured</span>
+      <h2>Fifteen components of structure</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The most cited definition of interview structure is deliberately broad. Campion, Palmer and Campion (1997), as summarised by Levashina et al. (2014), call it "any enhancement of the interview that is intended to increase psychometric properties by increasing standardization or otherwise assisting the interviewer in determining what questions to ask or how to evaluate responses". They then break it into fifteen components: seven about the content of the interview and eight about how answers are evaluated. Structure is a dial with fifteen notches, not a switch.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two columns of checkboxes. Content, seven components: job analysis; same questions for every candidate; limit prompting; better question types; longer interview or more questions; control ancillary information; no questions from the applicant until after. Evaluation, eight components: rate each answer or use multiple scales; anchored rating scales; detailed notes; multiple interviewers; same interviewers across applicants; no discussion between interviews; interviewer training; statistical rather than clinical prediction. Nine boxes are filled in gold as the components Fairlight's loop will use: job analysis, same questions, better question types, rate each answer, anchored rating scales, detailed notes, multiple interviewers, no discussion between interviews, and interviewer training.">
+        <defs>
+          <filter id="s5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="51" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s5aH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5aL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5aS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s5aA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s5aN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s5aH" x="30" y="26">FIFTEEN COMPONENTS, TWO FAMILIES</text>
+        <text class="s5aS" x="480" y="26">Constructed Fairlight example (gold boxes)</text>
+
+        <g filter="url(#s5aSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="400" height="340" rx="12" transform="rotate(-0.4 230 214)" fill="#FFFFFF"/>
+          <rect x="450" y="44" width="400" height="340" rx="12" transform="rotate(0.4 650 214)" fill="#F8EEED"/>
+          <path d="M44 80 L416 80"/>
+          <path d="M464 80 L836 80"/>
+          <rect x="50" y="91" width="16" height="16" rx="3" transform="rotate(-3 58 99)" fill="#E6C36A"/>
+          <rect x="50" y="127" width="16" height="16" rx="3" transform="rotate(2 58 135)" fill="#E6C36A"/>
+          <rect x="50" y="163" width="16" height="16" rx="3" transform="rotate(-2 58 171)" fill="#FFFFFF"/>
+          <rect x="50" y="199" width="16" height="16" rx="3" transform="rotate(3 58 207)" fill="#E6C36A"/>
+          <rect x="50" y="235" width="16" height="16" rx="3" transform="rotate(-3 58 243)" fill="#FFFFFF"/>
+          <rect x="50" y="271" width="16" height="16" rx="3" transform="rotate(2 58 279)" fill="#FFFFFF"/>
+          <rect x="50" y="307" width="16" height="16" rx="3" transform="rotate(-2 58 315)" fill="#FFFFFF"/>
+          <rect x="470" y="91" width="16" height="16" rx="3" transform="rotate(2 478 99)" fill="#E6C36A"/>
+          <rect x="470" y="127" width="16" height="16" rx="3" transform="rotate(-3 478 135)" fill="#E6C36A"/>
+          <rect x="470" y="163" width="16" height="16" rx="3" transform="rotate(3 478 171)" fill="#E6C36A"/>
+          <rect x="470" y="199" width="16" height="16" rx="3" transform="rotate(-2 478 207)" fill="#E6C36A"/>
+          <rect x="470" y="235" width="16" height="16" rx="3" transform="rotate(2 478 243)" fill="#FFFFFF"/>
+          <rect x="470" y="271" width="16" height="16" rx="3" transform="rotate(-3 478 279)" fill="#E6C36A"/>
+          <rect x="470" y="307" width="16" height="16" rx="3" transform="rotate(3 478 315)" fill="#E6C36A"/>
+          <rect x="470" y="343" width="16" height="16" rx="3" transform="rotate(-2 478 351)" fill="#FFFFFF"/>
+          <rect x="30" y="398" width="16" height="16" rx="3" transform="rotate(-3 38 406)" fill="#E6C36A"/>
+          <path d="M800 22 L836 10 L840 18 L804 30 Z M800 22 L792 30 L804 30"/>
+        </g>
+
+        <text class="s5aA" x="50" y="68">CONTENT · 7 COMPONENTS</text>
+        <text class="s5aA" x="470" y="68">EVALUATION · 8 COMPONENTS</text>
+
+        <text class="s5aL" x="80" y="104">1 · Job analysis</text>
+        <text class="s5aL" x="80" y="140">2 · Same questions for every candidate</text>
+        <text class="s5aS" x="80" y="176">3 · Limit prompting</text>
+        <text class="s5aL" x="80" y="212">4 · Better question types</text>
+        <text class="s5aS" x="80" y="248">5 · Longer interview, more questions</text>
+        <text class="s5aS" x="80" y="284">6 · Control ancillary information</text>
+        <text class="s5aS" x="80" y="320">7 · No applicant questions until after</text>
+
+        <text class="s5aL" x="500" y="104">8 · Rate each answer, or multiple scales</text>
+        <text class="s5aL" x="500" y="140">9 · Anchored rating scales</text>
+        <text class="s5aL" x="500" y="176">10 · Detailed notes</text>
+        <text class="s5aL" x="500" y="212">11 · Multiple interviewers</text>
+        <text class="s5aS" x="500" y="248">12 · Same interviewers across applicants</text>
+        <text class="s5aL" x="500" y="284">13 · No discussion between interviews</text>
+        <text class="s5aL" x="500" y="320">14 · Interviewer training</text>
+        <text class="s5aS" x="500" y="356">15 · Statistical, not clinical, prediction</text>
+
+        <text class="s5aL" x="56" y="411">= Fairlight's loop uses it: 9 of 15</text>
+        <text class="s5aN" x="320" y="411">Grey labels are not skipped for good; they are later notches on the dial.</text>
+        <text class="s5aN" x="30" y="438">Components and families from Campion, Palmer and Campion (1997), as summarised by Levashina et al. (2014).</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - structure is fifteen separate choices; Fairlight picks nine it can run every time, and the evaluation side does most of the work</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Fifteen ways to add structure, and you do not need all of them<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Read the list as a menu, not an exam. Each component removes one source of noise between two interviewers or two candidates. Asking the same questions removes "I asked her the hard one and him the easy one". Rating each answer removes the single overall impression formed in the first five minutes. Anchored scales remove "a 3 to me is a 4 to you". No discussion between interviews removes the hallway conversation that turns four opinions into one.</p>
+        <p>A small team cannot run all fifteen from day one, and does not need to. Fairlight's nine are the ones Tom can sustain with three or four interviewers: <strong>content</strong> (job analysis, same questions, better question types) and <strong>evaluation</strong> (rate each answer, anchored scales, notes, multiple interviewers, no discussion between interviews, training). The others are real: limiting follow-up prompts, a longer interview, keeping the CV out of the room ("control ancillary information"), holding the candidate's questions to the end, keeping the same panel across applicants, and combining scores by formula rather than by discussion. Add them when the loop is stable.</p>
+        <p>"Better question types" in practice means two kinds, both of which appear on the scorecard in the build-along: questions about what the candidate did, and questions about what they would do.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>30 experts confirmed 14 of 15 placements<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Levashina, Hartwell, Morgeson and Campion (2014) did not take the content and evaluation split on trust. They asked 30 subject matter experts to place each of the fifteen components into one of the two families, and the experts confirmed 14 of the 15 placements. The odd one out was "control ancillary information", which Campion and colleagues had filed under content and which the experts leaned towards evaluation.</p>
+        <p>That disagreement is useful rather than awkward. Keeping the CV and test scores away from the interviewer is about the questions in one sense, and about protecting the rating from what the interviewer already believes in another. Whichever family you file it under, the practical choice is the same: decide before the loop starts what each interviewer is allowed to see.</p>
+        <p>One honest limit on the tier: the fifteen-item list and the definition come from Levashina et al.'s summary of the 1997 paper, not from the original paper read directly.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A large employer's version, in four parts.</strong> Google's re:Work guide to structured interviewing boils structure down to four components: vetted, role-relevant questions; recording comprehensive feedback; "Scoring with standardized rubrics"; and interviewer training and calibration. It names two question types: behavioural ("Tell me about a time...") and hypothetical ("What would you do if...?"). Map the four onto the fifteen and you get job analysis, same questions and better question types; detailed notes; rating each answer on anchored scales; and interviewer training. The public guide is a shorter menu built from the same items.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers anchored rating scales</span>
+      <h2>What an anchor changes in a rating</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A bare 1 to 4 scale asks each interviewer to invent what a 3 means, on the spot, for every answer. An anchored scale writes it down in advance: a short description of the behaviour that earns each point. The interviewer stops asking "how impressed was I?" and starts asking "which of these four descriptions does the answer match?" That shift is the whole mechanism.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One competency for Fairlight's data engineer, keeps pipelines reliable, on a 1 to 4 scale with a written anchor at each point. 1, poor: no failure they owned, fixes were manual reruns with no follow-up. 2, borderline: fixed a failure once, no test or alert added afterwards. 3, solid: fixed it, then added a test or alert so the same failure is caught early. 4, outstanding: did 3, and changed the design so a class of failures cannot recur. Below, the same recorded answer scored by two interviewers. Without anchors, interviewer A gives 4 because the candidate sounded confident and interviewer B gives 2 because no test was added: a spread of 2 points. With anchors, both match the answer to anchor 3 and both give 3: a spread of 0. Illustrative, constructed.">
+        <defs>
+          <filter id="s5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s5bH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5bL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5bS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s5bA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s5bB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s5bK { font: 400 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s5bN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s5bH" x="30" y="26">ONE COMPETENCY, FOUR WRITTEN ANCHORS</text>
+        <text class="s5bS" x="560" y="26">Constructed Fairlight example</text>
+        <text class="s5bL" x="30" y="50">Data engineer · keeps pipelines reliable</text>
+
+        <g filter="url(#s5bSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="62" width="195" height="100" rx="10" transform="rotate(-0.8 127 112)" fill="#FFFFFF"/>
+          <rect x="240" y="62" width="195" height="100" rx="10" transform="rotate(0.6 337 112)" fill="#FFFFFF"/>
+          <rect x="450" y="62" width="195" height="100" rx="10" transform="rotate(-0.5 547 112)" fill="#E6C36A"/>
+          <rect x="660" y="62" width="195" height="100" rx="10" transform="rotate(0.7 757 112)" fill="#FFFFFF"/>
+          <rect x="30" y="180" width="820" height="110" rx="10" transform="rotate(-0.2 440 235)" fill="#FFFFFF"/>
+          <rect x="30" y="300" width="820" height="76" rx="10" transform="rotate(0.2 440 338)" fill="#F8EEED"/>
+          <path d="M230 236 L820 236"/>
+          <path d="M260 230 L260 242 M440 230 L440 242 M620 230 L620 242 M800 230 L800 242"/>
+          <circle cx="800" cy="236" r="8" fill="#FFFFFF"/>
+          <circle cx="440" cy="236" r="8" fill="#FFFFFF"/>
+          <path d="M230 330 L820 330"/>
+          <path d="M260 324 L260 336 M440 324 L440 336 M620 324 L620 336 M800 324 L800 336"/>
+          <circle cx="610" cy="330" r="8" fill="#FFFFFF"/>
+          <circle cx="632" cy="330" r="8" fill="#FFFFFF"/>
+          <path d="M832 14 L846 34 M826 22 L852 22"/>
+        </g>
+
+        <text class="s5bH" x="44" y="86">1 · poor</text>
+        <text class="s5bS" x="44" y="110">No failure they owned;</text>
+        <text class="s5bS" x="44" y="126">fixes were manual reruns</text>
+        <text class="s5bS" x="44" y="142">with no follow-up</text>
+
+        <text class="s5bH" x="254" y="86">2 · borderline</text>
+        <text class="s5bS" x="254" y="110">Fixed a failure once;</text>
+        <text class="s5bS" x="254" y="126">no test or alert added</text>
+        <text class="s5bS" x="254" y="142">afterwards</text>
+
+        <text class="s5bH" x="464" y="86">3 · solid</text>
+        <text class="s5bK" x="464" y="110">Fixed it, then added a</text>
+        <text class="s5bK" x="464" y="126">test or alert so the same</text>
+        <text class="s5bK" x="464" y="142">failure is caught early</text>
+
+        <text class="s5bH" x="674" y="86">4 · outstanding</text>
+        <text class="s5bS" x="674" y="110">Did 3, and changed the</text>
+        <text class="s5bS" x="674" y="126">design so a class of</text>
+        <text class="s5bS" x="674" y="142">failures cannot recur</text>
+
+        <text class="s5bH" x="44" y="232">Without anchors</text>
+        <text class="s5bA" x="44" y="250">spread: 2 points</text>
+        <text class="s5bA" x="796" y="220">A</text>
+        <text class="s5bA" x="436" y="220">B</text>
+        <text class="s5bS" x="257" y="258">1</text>
+        <text class="s5bS" x="437" y="258">2</text>
+        <text class="s5bS" x="617" y="258">3</text>
+        <text class="s5bS" x="797" y="258">4</text>
+        <text class="s5bS" x="690" y="278">A: "sounded confident"</text>
+        <text class="s5bS" x="380" y="278">B: "no test was added"</text>
+
+        <text class="s5bH" x="44" y="326">With anchors</text>
+        <text class="s5bA" x="44" y="344">spread: 0 points</text>
+        <text class="s5bA" x="606" y="314">A</text>
+        <text class="s5bA" x="628" y="314">B</text>
+        <text class="s5bS" x="257" y="352">1</text>
+        <text class="s5bS" x="437" y="352">2</text>
+        <text class="s5bS" x="617" y="352">3</text>
+        <text class="s5bS" x="797" y="352">4</text>
+        <text class="s5bS" x="470" y="368">both match the answer to anchor 3, the gold box</text>
+
+        <text class="s5bN" x="30" y="404">Illustrative: one recorded answer, two interviewers. Your interviewers' marks will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the anchor turns "how impressed was I" into "which description does this match", and two marks that were 2 points apart land on the same point</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Writing anchors two people read the same way<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google's re:Work guide describes rubrics that say what an outstanding, a solid, a borderline and a poor answer look like. That maps cleanly onto a 4-point scale, and four points has a practical virtue: there is no middle to hide in. An interviewer has to decide whether the answer is above or below the line.</p>
+        <p>Three habits make anchors work:</p>
+        <ul>
+          <li><strong>Describe behaviour, not adjectives.</strong> "Added a test or alert so the same failure is caught early" can be checked against an answer. "Strong ownership" cannot.</li>
+          <li><strong>Make each point include the one below.</strong> In the figure, 4 is "did 3, and...". The scale climbs; it does not switch topics.</li>
+          <li><strong>Write the 2 first.</strong> The borderline answer is where most disagreement lives. If two interviewers cannot tell a 2 from a 3 on paper, they will not tell them apart in the room.</li>
+        </ul>
+        <p>The anchors in the figure are constructed for the Constructed Fairlight example. Yours should come from the job description's must-haves, which is what the build-along does.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The evidence on anchors, read fairly<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Taylor and Small (2002), as reported by Levashina et al. (2014), compared interviews with and without anchored rating scales. With anchors: validity .35 and interrater reliability .77. Without: validity .26 and interrater reliability .73. That is a reported result, read through a review rather than the original paper.</p>
+        <p>Two honest readings sit side by side. The validity gap is meaningful: .35 against .26 for the same kind of interview. The reliability gap is small: .77 against .73, so interviewers without anchors already agreed fairly well in those studies, and the anchors earned their keep more on prediction than on agreement. And Campion and colleagues noted that anchored scales were popular for their logical appeal more than for strong research support. Both things are true: anchors make sense, and the evidence for them is thinner than their popularity suggests. Use them, and do not oversell them to your interviewers as proven magic.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>AI-assisted interview workflows live elsewhere<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>If you want to use an AI assistant to draft questions, transcribe interviews or summarise notes across many roles, that workflow is taught in <a href="https://phoebefu6.github.io/learn-ai-hr-with-phoebe/courses/b5-structured-interviews.html">Learn AI + HR, structured interviews</a>. That session owns AI-assisted interviewing for any role; here we own the data team's own scorecard and the decisions behind it. Whatever drafts the anchors, a person who knows the job signs them off before the first candidate sees the questions.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Where the structured row on the bench comes from.</strong> The two validity tables behind session 4 both put the structured interview well above the unstructured one: .42 against .19 in Sackett, Zhang, Berry and Lievens (2022), Journal of Applied Psychology 107(11), Table 3, and .51 against .38 in Schmidt and Hunter (1998), Psychological Bulletin 124(2), Table 1. On the bench those became the single-stage rungs 0.42 and 0.51. The tables disagree on size and agree on order, and neither number is available to an interview that only borrows the name.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers independent scoring, calibration, halo and similarity</span>
+      <h2>Score first, then talk</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Most of the noise in hiring is added after the interviews, in the debrief. Four people meet, the most senior one says what they thought, and the room's scores quietly drift towards it. Nobody is lying; their memory of the answer is being rewritten by the first confident opinion in the room. The fix is an order of operations, not a personality change.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two debriefs side by side. Talk first, on a red wrong-way panel: the hiring manager speaks first and says 4. Then three interviewers speak; their own notes said 2, 3 and 2, and the scores they say aloud drift up to 3, 4 and 3, towards the first speaker. Score first, on a tint panel: interviewers A, B and C each submit 2, 3 and 2 against the anchors, alone; the scores are locked and revealed together before anyone talks; the panel discusses the gaps, evidence first; the hiring manager speaks last. Illustrative, constructed.">
+        <defs>
+          <filter id="s5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="57" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s5cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A1A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5cH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5cL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5cS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s5cA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s5cB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s5cR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .s5cN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s5cH" x="30" y="26">THE SAME THREE INTERVIEWS, TWO DEBRIEF ORDERS</text>
+        <text class="s5cS" x="560" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s5cSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="400" height="316" rx="12" transform="rotate(-0.4 230 202)" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="450" y="44" width="400" height="316" rx="12" transform="rotate(0.4 650 202)" fill="#F8EEED"/>
+          <rect x="56" y="84" width="350" height="40" rx="8" transform="rotate(0.6 231 104)" fill="#FFFFFF" stroke="#991B1B"/>
+          <rect x="100" y="150" width="306" height="34" rx="8" transform="rotate(-0.8 253 167)" fill="#FFFFFF" stroke="#FCA5A5"/>
+          <rect x="100" y="196" width="306" height="34" rx="8" transform="rotate(0.7 253 213)" fill="#FFFFFF" stroke="#FCA5A5"/>
+          <rect x="100" y="242" width="306" height="34" rx="8" transform="rotate(-0.6 253 259)" fill="#FFFFFF" stroke="#FCA5A5"/>
+          <path d="M76 126 L76 259" stroke="#991B1B"/>
+          <path d="M76 167 L94 167" stroke="#991B1B" marker-end="url(#s5cAr)"/>
+          <path d="M76 213 L94 213" stroke="#991B1B" marker-end="url(#s5cAr)"/>
+          <path d="M76 259 L94 259" stroke="#991B1B" marker-end="url(#s5cAr)"/>
+          <rect x="474" y="84" width="110" height="40" rx="8" transform="rotate(-2 529 104)" fill="#FFFFFF"/>
+          <rect x="596" y="84" width="110" height="40" rx="8" transform="rotate(1.5 651 104)" fill="#FFFFFF"/>
+          <rect x="718" y="84" width="110" height="40" rx="8" transform="rotate(-1 773 104)" fill="#FFFFFF"/>
+          <rect x="474" y="152" width="354" height="40" rx="8" transform="rotate(0.5 651 172)" fill="#E6C36A"/>
+          <rect x="474" y="216" width="354" height="36" rx="8" transform="rotate(-0.5 651 234)" fill="#FFFFFF"/>
+          <rect x="474" y="276" width="354" height="36" rx="8" transform="rotate(0.4 651 294)" fill="#FFFFFF"/>
+          <path d="M651 128 L651 146" marker-end="url(#s5cAr)"/>
+          <path d="M651 196 L651 210" marker-end="url(#s5cAr)"/>
+          <path d="M651 256 L651 270" marker-end="url(#s5cAr)"/>
+          <path d="M818 330 C 826 322, 838 322, 842 334 M824 338 L838 338"/>
+        </g>
+
+        <text class="s5cR" x="50" y="70">TALK FIRST</text>
+        <text class="s5cL" x="70" y="109">1 · Hiring manager speaks first: "a 4"</text>
+        <text class="s5cL" x="114" y="172">Interviewer A</text>
+        <text class="s5cS" x="236" y="172">notes: 2 · says: 3</text>
+        <text class="s5cL" x="114" y="218">Interviewer B</text>
+        <text class="s5cS" x="236" y="218">notes: 3 · says: 4</text>
+        <text class="s5cL" x="114" y="264">Interviewer C</text>
+        <text class="s5cS" x="236" y="264">notes: 2 · says: 3</text>
+        <text class="s5cR" x="50" y="312">Later scores drift towards</text>
+        <text class="s5cR" x="50" y="330">the first speaker</text>
+
+        <text class="s5cA" x="470" y="70">SCORE FIRST</text>
+        <text class="s5cL" x="488" y="102">A · scores 2</text>
+        <text class="s5cS" x="488" y="117">alone, on anchors</text>
+        <text class="s5cL" x="610" y="102">B · scores 3</text>
+        <text class="s5cS" x="610" y="117">alone, on anchors</text>
+        <text class="s5cL" x="732" y="102">C · scores 2</text>
+        <text class="s5cS" x="732" y="117">alone, on anchors</text>
+        <text class="s5cB" x="490" y="177">2 · Locked, then revealed together</text>
+        <text class="s5cL" x="490" y="239">3 · Discuss the gaps, evidence first</text>
+        <text class="s5cL" x="490" y="299">4 · Hiring manager speaks last</text>
+        <text class="s5cS" x="470" y="338">The notes and the record still say 2, 3, 2</text>
+
+        <text class="s5cN" x="30" y="392">Illustrative scores. The rule rests on component 13, no discussion between interviews.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - when the senior voice goes first every later score bends towards it; lock the scores first and the hiring manager hears the room before the room hears them</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Score before you talk<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The rule is simple: every interviewer submits their scores against the anchors, with notes, before the debrief starts. Nobody sees anyone else's scores until all are in. In the debrief, the hiring manager speaks last.</p>
+        <p>Be precise about where this comes from. It rests on Campion's component 13, no discussion between interviews, which keeps one interviewer's impression from leaking into the next. Google's re:Work guide does not cover debrief order or independent scoring at all; it stops at questions, feedback, rubrics and training. So "submit before the debrief" and "hiring manager last" are practitioner practice built on component 13, not a separately tested intervention with its own number. They are cheap, and they remove the most obvious way a structured interview turns back into an unstructured one.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Calibration as a routine, not an event<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Anchors drift. Six months in, one interviewer reads "solid" generously and another strictly, and neither notices because they never score the same answer. Calibration is the habit that catches it: interviewers score the same recorded or written-up answer against the same anchors, compare, talk through any gap of two points or more, and the outlier is retrained or the anchor is rewritten.</p>
+        <p>re:Work names interviewer training and calibration as one of its four components. It gives no statistic for calibration itself, and there is no number here either. The case for it is the logic of anchors: a scale only reduces noise if everyone is still reading it the same way.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Halo and similarity, named<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Two rating errors are worth naming out loud in interviewer training, because a named error is easier to catch in yourself.</p>
+        <ul>
+          <li><strong>Halo:</strong> one strong impression colours every rating. The candidate who opened with a brilliant story gets a 4 on a competency they never demonstrated.</li>
+          <li><strong>Similarity:</strong> rating people like us higher. Same university, same old employer, same sense of humour, same hobby.</li>
+        </ul>
+        <p>No statistic is given for either here; they are taught as names for patterns, not as measured effects. The scorecard's defence is structural: rating each answer separately blunts halo, and anchors that describe behaviour leave less room for "felt like one of us".</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What structure does to group differences, reported<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Huffcutt and Roth (1998), as reported by Levashina et al. (2014), found smaller group differences in scores from high-structure interviews than from low-structure ones: a standardised difference of d .23 against .32. Levashina et al. also report small or no effects of race and gender similarity between interviewer and candidate in structured interviews. Both are reported findings, read through the review.</p>
+        <p>Read them carefully: smaller is not zero, and an average across studies is not a guarantee about your loop. What they support is the direction. Structure is one of the few changes to an interview that tends to improve prediction and narrow group differences at the same time.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Employment law and adverse impact differ by country<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Rules on discrimination, adverse impact, what interviewers may ask and how long notes and scores must be kept differ by country and sometimes by region. Nothing here is legal advice. Before you roll out a scorecard, take it to your local HR or legal adviser and ask what your jurisdiction requires for interview records and fair selection.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The company's own numbers, reported.</strong> Google's re:Work guide states that, in Google's internal research, rejected candidates who had a structured interview were 35% happier than those who had an unstructured one, and that pre-made questions and rubrics saved about 40 minutes per interview. These are the company's own data as reported on its public page, not peer-reviewed results. They point at two benefits people forget: structure is kinder to the candidates you turn down, and it is cheaper for the interviewers once it is written.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>A scorecard for one Fairlight role</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You will build the scorecard for Fairlight's first hire, the data engineer who can also build the first modelled tables, then the scoring and calibration rules around it. Every Fairlight competency, question and anchor below is part of the Constructed Fairlight example; yours will differ. A notes file or a sheet of paper is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A one-page scorecard for Fairlight's data engineer. Four competency blocks, each with one behavioural question, one hypothetical question, a 1 to 4 anchored scale and a notes line. Lands data from source systems: tell me about a time you landed a new source; what would you do if a source only exports CSV. Keeps pipelines reliable: tell me about a time a pipeline broke on you; what would you do if claims renamed a column. Builds the first modelled tables: tell me about a time you modelled messy data; what would you do if policy counts disagree. Explains data to the business: tell me about a time you pushed back on a request; what would you do if the CFO wanted raw data. Below, a highlighted line: scored alone within an hour and submitted before the debrief. Then the debrief rules: scores revealed together, evidence before opinions, hiring manager speaks last, no culture-fit score without anchors.">
+        <defs>
+          <filter id="s5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s5dH { font: 800 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5dL { font: 600 12px Inter, sans-serif; fill: #2B1A1A; }
+          .s5dS { font: 400 11px Inter, sans-serif; fill: #6A5352; }
+          .s5dA { font: 700 11px Inter, sans-serif; fill: #774746; }
+          .s5dB { font: 800 11px Inter, sans-serif; fill: #2B1A1A; }
+          .s5dN { font: 400 12px Inter, sans-serif; fill: #6A5352; }
+        </style>
+
+        <text class="s5dH" x="30" y="26">THE SCORECARD, ONE PAGE</text>
+        <text class="s5dS" x="560" y="26">Constructed Fairlight example</text>
+
+        <g filter="url(#s5dSk)" fill="none" stroke="#2B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="820" height="496" rx="10" transform="rotate(-0.2 440 292)" fill="#FFFFFF"/>
+          <path d="M44 84 L836 84"/>
+          <rect x="46" y="96" width="388" height="150" rx="8" transform="rotate(-0.5 240 171)" fill="#F8EEED"/>
+          <rect x="446" y="96" width="388" height="150" rx="8" transform="rotate(0.5 640 171)" fill="#F8EEED"/>
+          <rect x="46" y="258" width="388" height="150" rx="8" transform="rotate(0.4 240 333)" fill="#F8EEED"/>
+          <rect x="446" y="258" width="388" height="150" rx="8" transform="rotate(-0.4 640 333)" fill="#F8EEED"/>
+          <rect x="60" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="92" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="124" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="156" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="460" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="492" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="524" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="556" y="208" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="60" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="92" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="124" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="156" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="460" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="492" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="524" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <rect x="556" y="370" width="26" height="22" rx="4" fill="#FFFFFF"/>
+          <path d="M240 226 L420 226"/>
+          <path d="M640 226 L820 226"/>
+          <path d="M240 388 L420 388"/>
+          <path d="M640 388 L820 388"/>
+          <rect x="46" y="420" width="788" height="34" rx="8" transform="rotate(-0.3 440 437)" fill="#E6C36A"/>
+          <path d="M818 36 L818 60 C 818 70, 832 70, 832 60 L832 32 C 832 24, 824 24, 824 32 L824 56"/>
+        </g>
+
+        <text class="s5dH" x="46" y="70">Scorecard · Data engineer (models the first tables)</text>
+        <text class="s5dS" x="480" y="70">Candidate: ________ · Interviewer: ________</text>
+
+        <text class="s5dH" x="60" y="118">1 · Lands data from source systems</text>
+        <text class="s5dA" x="60" y="138">BEHAVIOURAL</text>
+        <text class="s5dS" x="60" y="154">Tell me about a time you landed a new source.</text>
+        <text class="s5dA" x="60" y="174">HYPOTHETICAL</text>
+        <text class="s5dS" x="60" y="190">What would you do if a source only exports CSV?</text>
+
+        <text class="s5dH" x="460" y="118">2 · Keeps pipelines reliable</text>
+        <text class="s5dA" x="460" y="138">BEHAVIOURAL</text>
+        <text class="s5dS" x="460" y="154">Tell me about a time a pipeline broke on you.</text>
+        <text class="s5dA" x="460" y="174">HYPOTHETICAL</text>
+        <text class="s5dS" x="460" y="190">What would you do if claims renamed a column?</text>
+
+        <text class="s5dH" x="60" y="280">3 · Builds the first modelled tables</text>
+        <text class="s5dA" x="60" y="300">BEHAVIOURAL</text>
+        <text class="s5dS" x="60" y="316">Tell me about a time you modelled messy data.</text>
+        <text class="s5dA" x="60" y="336">HYPOTHETICAL</text>
+        <text class="s5dS" x="60" y="352">What would you do if policy counts disagree?</text>
+
+        <text class="s5dH" x="460" y="280">4 · Explains data to the business</text>
+        <text class="s5dA" x="460" y="300">BEHAVIOURAL</text>
+        <text class="s5dS" x="460" y="316">Tell me about a time you pushed back on a request.</text>
+        <text class="s5dA" x="460" y="336">HYPOTHETICAL</text>
+        <text class="s5dS" x="460" y="352">What would you do if the CFO wanted raw data?</text>
+
+        <text class="s5dL" x="69" y="224">1</text>
+        <text class="s5dL" x="101" y="224">2</text>
+        <text class="s5dL" x="133" y="224">3</text>
+        <text class="s5dL" x="165" y="224">4</text>
+        <text class="s5dL" x="469" y="224">1</text>
+        <text class="s5dL" x="501" y="224">2</text>
+        <text class="s5dL" x="533" y="224">3</text>
+        <text class="s5dL" x="565" y="224">4</text>
+        <text class="s5dL" x="69" y="386">1</text>
+        <text class="s5dL" x="101" y="386">2</text>
+        <text class="s5dL" x="133" y="386">3</text>
+        <text class="s5dL" x="165" y="386">4</text>
+        <text class="s5dL" x="469" y="386">1</text>
+        <text class="s5dL" x="501" y="386">2</text>
+        <text class="s5dL" x="533" y="386">3</text>
+        <text class="s5dL" x="565" y="386">4</text>
+        <text class="s5dS" x="196" y="224">notes</text>
+        <text class="s5dS" x="596" y="224">notes</text>
+        <text class="s5dS" x="196" y="386">notes</text>
+        <text class="s5dS" x="596" y="386">notes</text>
+
+        <text class="s5dB" x="62" y="442">Scored alone within an hour · submitted before the debrief · time submitted: ______</text>
+
+        <text class="s5dA" x="60" y="480">DEBRIEF RULES</text>
+        <text class="s5dS" x="170" y="480">Scores revealed together · evidence before opinions · hiring manager speaks last</text>
+        <text class="s5dS" x="170" y="500">No "culture fit" score without written anchors · anchors for every point live on page 2</text>
+
+        <text class="s5dN" x="30" y="566">Four competencies from the session 3 musts, two questions each, one anchored scale each. Yours will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - four competencies, eight questions, four anchored scales and one line that matters more than the rest: scored alone, submitted before anyone talks</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Pick four competencies from the job description's musts.</strong> Open the must-have list from session 3's job description and pick the four that best separate a good data engineer from a weak one at Fairlight. Four is enough to cover the job and few enough to score honestly in an hour. Write each as an outcome, not a tool.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · four competencies (Constructed Fairlight example)</span>1  Lands data from source systems     (policy admin, claims, CRM)
+2  Keeps pipelines reliable           (failures caught, not discovered)
+3  Builds the first modelled tables   (one definition of each thing)
+4  Explains data to the business      (claims, underwriting, the CFO)</div>
+      </div>
+      <div class="step">
+        <p><strong>Write one behavioural and one hypothetical question per competency.</strong> The behavioural question asks what they did ("Tell me about a time..."); the hypothetical asks what they would do in a Fairlight situation ("What would you do if...?"). Every candidate gets the same eight, in the same order.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · eight questions (Constructed Fairlight example)</span>1  B: Tell me about a time you landed a new source end to end.
+   H: What would you do if a source system only offers CSV exports?
+2  B: Tell me about a time a pipeline broke on your watch.
+   H: What would you do if claims renamed a column overnight?
+3  B: Tell me about a time you modelled messy data into tables.
+   H: What would you do if two reports gave two policy counts?
+4  B: Tell me about a time you pushed back on a data request.
+   H: What would you do if the CFO asked for raw policy data?</div>
+      </div>
+      <div class="step">
+        <p><strong>Write anchors at 1, 2, 3 and 4 for one competency, in full.</strong> Start with competency 2. Describe behaviour you could hear in an answer, make each point include the one below, and write the 2 first. Then do the other three after the session.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · anchors for "keeps pipelines reliable" (Constructed Fairlight example)</span>1  poor         No failure they owned; fixes were manual reruns, no follow-up
+2  borderline   Fixed a failure once; no test or alert added afterwards
+3  solid        Fixed it, then added a test or alert so the same failure
+                is caught early
+4  outstanding  Did 3, and changed the design so a class of failures
+                cannot recur (contracts, schema checks, idempotent loads)</div>
+      </div>
+      <div class="step">
+        <p><strong>Set the scoring rules.</strong> These turn the scorecard into component 13 in practice. Keep them short enough to print at the bottom of the page.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · scoring rules (Constructed Fairlight example)</span>- Score alone, within an hour of the interview, against the anchors
+- Submit scores and notes before the debrief; nobody sees others' first
+- In the debrief, scores are revealed together; evidence before opinions
+- The hiring manager (Tom) speaks last
+- No "culture fit" score unless it has written anchors like the rest</div>
+      </div>
+      <div class="step">
+        <p><strong>Set calibration.</strong> Pick a cadence you will actually keep. The cadence below is constructed; there is no published optimum.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · calibration routine (Constructed Fairlight example)</span>When:   monthly, 30 minutes, while the team is hiring
+What:   every interviewer scores the same recorded or written-up answer
+        against the same anchors, alone
+Then:   compare; any gap of 2 points or more is talked through
+Fix:    retrain the outlier, or rewrite the anchor if two people read
+        it two ways</div>
+      </div>
+      <div class="step">
+        <p><strong>Write it into the plan.</strong> Section 5 records the scorecard and the rules around it. Session 6 uses it to decide offers.</p>
+        <div class="prompt-box good"><span class="label">★ Step 6 · Fairlight's hiring plan, section 5</span>Fairlight hiring plan, section 5: scorecard and calibration   (session 5)
+Role:         data engineer who can also build the first modelled tables
+Scorecard:    4 competencies from the JD musts; 2 questions each
+              (1 behavioural, 1 hypothetical); 1-4 anchored scale each
+Structure:    9 of 15 Campion components (job analysis, same questions,
+              better question types, rate each answer, anchors, notes,
+              multiple interviewers, no discussion between interviews,
+              training)
+Scoring:      alone within an hour; submitted before the debrief;
+              revealed together; Tom speaks last; no unanchored "fit"
+Calibration:  monthly while hiring; same answer, same anchors;
+              gaps of 2+ talked through; outlier retrained
+Constructed Fairlight example. Your numbers will differ.</div>
+      </div>
+    </div>
+
+    <div class="scorecard" data-title="Is your interview structured? Six rows" data-foot="Score your own loop. Each row is one or more of the fifteen components; a row at 0 is noise you are paying for.">
+      <div class="sc-row"><div class="sc-q">Questions come from a job analysis
+        <em>Each question traces to a must-have in the job description, not to the interviewer's favourite topic.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Every candidate gets the same questions
+        <em>Same set, same order; follow-ups are limited and noted.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Each answer is rated on its own anchored scale
+        <em>Written anchors at every point, describing behaviour, not adjectives.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Interviewers take detailed notes
+        <em>Notes record what the candidate said, so the score can be checked later.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Scores are submitted before anyone talks
+        <em>No discussion between interviews; hiring manager speaks last in the debrief.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Interviewers are trained and calibrated
+        <em>A shared practice answer, scored alone, compared on a regular cadence.</em></div></div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Write the 2 before the 4.</strong> Everyone can describe an outstanding answer. The scorecard earns its keep at the line between borderline and solid, because that is where hire and no-hire decisions are made. If your 2 and 3 anchors read alike, rewrite them before the first candidate arrives.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the anchors.</strong> Write 1 to 4 anchors for the other three competencies on your scorecard, 2 first each time.</li>
+      <li><strong>Tick your loop against the fifteen.</strong> Go through the content and evaluation components and mark which your current interviews actually do, not which they intend to.</li>
+      <li><strong>Change one debrief.</strong> At your next debrief, ask everyone to submit scores before the meeting and speak last yourself if you are the most senior person there. Note what changed.</li>
+      <li><strong>Book a calibration.</strong> Pick one recorded or written-up answer, ask two colleagues to score it alone against your anchors, and compare.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Tom wants Fairlight's interviews to be more structured. Which change does that?</p>
+      <button class="qopt" type="button">A · Make the interview a friendlier, more relaxed chat so candidates open up</button>
+      <button class="qopt" type="button">B · Let each interviewer choose the questions they are most comfortable asking</button>
+      <button class="qopt" type="button">C · Ask every candidate the same questions and rate each answer on an anchored scale</button>
+      <button class="qopt" type="button">D · Add a second unstructured round with a more senior interviewer</button>
+      <p class="qwhy">Same questions and anchored rating scales are two of Campion's fifteen components. A friendlier chat, free choice of questions or another unstructured round adds no standardisation.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why are scores submitted before the debrief starts?</p>
+      <button class="qopt" type="button">A · Once the first, often most senior, speaker gives a view, later scores drift towards it; locking scores first keeps each interviewer's own reading</button>
+      <button class="qopt" type="button">B · It makes the debrief shorter, which is the main goal</button>
+      <button class="qopt" type="button">C · Google's re:Work guide requires it as one of its four components</button>
+      <button class="qopt" type="button">D · It removes the need for anchored rating scales</button>
+      <p class="qwhy">The rule applies component 13, no discussion between interviews. re:Work's page does not cover debrief order; the rule is practitioner practice built on that component.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Taylor and Small (2002), as reported by Levashina et al. (2014), found validity .35 with anchored scales and .26 without. What is the fair reading?</p>
+      <button class="qopt" type="button">A · Anchors are proven to make every interview accurate</button>
+      <button class="qopt" type="button">B · Anchors make no difference, so skip them</button>
+      <button class="qopt" type="button">C · The reliability gain is the main effect, so validity does not matter</button>
+      <button class="qopt" type="button">D · Anchored interviews predicted better on average, but the result is reported and anchors were popular for their logic more than strong evidence</button>
+      <p class="qwhy">The gap is real on average and worth having. It is also a reported result, and Campion and colleagues noted anchored scales rest more on logical appeal than on strong research support. Use them; do not oversell them.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The structured interview literature, SME check</span><span class="note">Levashina, Hartwell, Morgeson and Campion (2014), Personnel Psychology 67, read 2026-12-05</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Definition and fifteen components of structure</span><span class="note">Campion, Palmer and Campion (1997), Personnel Psychology 50(3), as summarised by Levashina et al. (2014)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Four components, question types, rubrics</span><span class="note">Google re:Work, "A guide to structured interviewing for better hiring practices" (2026), read 2026-12-05; the 35% and 40-minute figures are the company's internal numbers, reported</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Anchored rating scales, validity and reliability</span><span class="note">Taylor and Small (2002), reported via Levashina et al. (2014)</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Group differences and similarity in structured interviews</span><span class="note">Huffcutt and Roth (1998), reported via Levashina et al. (2014)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Structured vs unstructured interview validity</span><span class="note">Schmidt and Hunter (1998), Psychological Bulletin 124(2), Table 1; Sackett, Zhang, Berry and Lievens (2022), Journal of Applied Psychology 107(11), Table 3</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fairlight's scorecard, anchors and calibration cadence</span><span class="note">Constructed example; debrief order is practitioner practice built on component 13</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page carries a tier: read at source, reported through a named secondary source, or constructed for Fairlight.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Structure is a dial</b><span>Fifteen components: 7 content, 8 evaluation. Pick the ones you can run every time.</span></div>
+      <div class="cheat-item"><b>Two question types</b><span>Behavioural: "Tell me about a time...". Hypothetical: "What would you do if...?".</span></div>
+      <div class="cheat-item"><b>Anchor every point</b><span>Behaviour, not adjectives. Each point includes the one below. Write the 2 first.</span></div>
+      <div class="cheat-item"><b>Read the evidence fairly</b><span>Anchors: .35 vs .26 validity, reported. Popular for logic more than strong evidence.</span></div>
+      <div class="cheat-item"><b>Score first, then talk</b><span>Submit before the debrief, reveal together, hiring manager last. Component 13.</span></div>
+      <div class="cheat-item"><b>Calibrate on a cadence</b><span>Same answer, same anchors, scored alone. Retrain the outlier or rewrite the anchor.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The scorecard says who to hire; session 6 is about getting them and keeping them. The offer and its components, reference checks read against the evidence, the close, a 90-day outline for the first data engineer, and the capstone: Fairlight's full eight-hire plan for the year, sequenced so each hire unblocks the next.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 5 of 6 · learn-hiring-data-team-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="04-the-interview-loop-lab.html">← Prev: The bench: interview loop lab</a> &nbsp;·&nbsp; <a href="06-the-offer-the-close-and-the-first-90-days.html">Next: The offer, the close and the first 90 days →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
